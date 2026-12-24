@@ -1,6 +1,6 @@
 {
-  "name": "othello",
-  "short_name": "othello",
+  "name": "Othello",
+  "short_name": "Othello",
   "lang": "en",
   "start_url": "./",
   "scope": "./",
