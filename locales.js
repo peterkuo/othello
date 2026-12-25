@@ -183,7 +183,12 @@ const messages = {
     "assistReqSent": "Waiting for opponent to approve…",
     "assistReqPrompt": "Opponent proposes computer assist:",
     "assistApproved": "Computer assist updated:",
-    "assistDeclined": "Opponent declined the assist change."
+    "assistDeclined": "Opponent declined the assist change.",
+    "shareNative": "Share link",
+    "shareNativeDesc": "Open system share sheet or copy a clean link",
+    "errorRecoveryMsg": "Something went wrong. You can reset settings or reload.",
+    "errorResetPrefs": "Reset settings",
+    "errorReload": "Reload"
   },
   "zh-TW": {
     "name": "繁體中文",
@@ -367,7 +372,12 @@ const messages = {
     "assistReqSent": "已送出提議，等待對手同意…",
     "assistReqPrompt": "對手提議變更電腦輔助：",
     "assistApproved": "雙方已同意變更電腦輔助：",
-    "assistDeclined": "對手婉拒了輔助設定變更。"
+    "assistDeclined": "對手婉拒了輔助設定變更。",
+    "shareNative": "分享連結",
+    "shareNativeDesc": "開啟系統分享或複製乾淨網址",
+    "errorRecoveryMsg": "發生未預期的錯誤，可重設設定或重新載入。",
+    "errorResetPrefs": "重設設定",
+    "errorReload": "重新載入"
   },
   "zh-CN": {
     "name": "简体中文",
@@ -551,7 +561,12 @@ const messages = {
     "assistReqSent": "已发送提议，等待对手同意…",
     "assistReqPrompt": "对手提议变更电脑辅助：",
     "assistApproved": "双方已同意变更电脑辅助：",
-    "assistDeclined": "对手婉拒了辅助设置变更。"
+    "assistDeclined": "对手婉拒了辅助设置变更。",
+    "shareNative": "分享链接",
+    "shareNativeDesc": "打开系统分享或复制干净网址",
+    "errorRecoveryMsg": "发生未预期的错误，可重置设置或重新加载。",
+    "errorResetPrefs": "重置设置",
+    "errorReload": "重新加载"
   },
   "ja": {
     "name": "日本語",
@@ -735,7 +750,12 @@ const messages = {
     "assistReqSent": "相手の承認を待っています…",
     "assistReqPrompt": "相手がAI補助の変更を提案しています：",
     "assistApproved": "AI補助を更新しました：",
-    "assistDeclined": "相手が補助設定の変更を拒否しました。"
+    "assistDeclined": "相手が補助設定の変更を拒否しました。",
+    "shareNative": "リンクを共有",
+    "shareNativeDesc": "共有メニューを開くか、URLをコピー",
+    "errorRecoveryMsg": "問題が発生しました。設定を初期化するか再読み込みできます。",
+    "errorResetPrefs": "設定をリセット",
+    "errorReload": "再読み込み"
   },
   "ko": {
     "name": "한국어",
@@ -919,7 +939,12 @@ const messages = {
     "assistReqSent": "상대의 승인을 기다리는 중…",
     "assistReqPrompt": "상대가 AI 보조 변경을 제안했습니다:",
     "assistApproved": "AI 보조가 변경되었습니다:",
-    "assistDeclined": "상대가 보조 설정 변경을 거절했습니다."
+    "assistDeclined": "상대가 보조 설정 변경을 거절했습니다.",
+    "shareNative": "링크 공유",
+    "shareNativeDesc": "시스템 공유를 열거나 깔끔한 링크를 복사",
+    "errorRecoveryMsg": "문제가 발생했습니다. 설정을 초기화하거나 새로고침하세요.",
+    "errorResetPrefs": "설정 초기화",
+    "errorReload": "새로고침"
   },
   "es": {
     "name": "Español",
@@ -1103,7 +1128,12 @@ const messages = {
     "assistReqSent": "Esperando aprobación del rival…",
     "assistReqPrompt": "El rival propone asistencia IA:",
     "assistApproved": "Asistencia IA actualizada:",
-    "assistDeclined": "El rival rechazó el cambio."
+    "assistDeclined": "El rival rechazó el cambio.",
+    "shareNative": "Compartir enlace",
+    "shareNativeDesc": "Abre el menú compartir o copia un enlace limpio",
+    "errorRecoveryMsg": "Algo salió mal. Puedes restablecer ajustes o recargar.",
+    "errorResetPrefs": "Restablecer",
+    "errorReload": "Recargar"
   },
   "pt": {
     "name": "Português",
@@ -1287,7 +1317,12 @@ const messages = {
     "assistReqSent": "Aguardando aprovação do oponente…",
     "assistReqPrompt": "O oponente propôs assistência IA:",
     "assistApproved": "Assistência IA atualizada:",
-    "assistDeclined": "O oponente recusou a alteração."
+    "assistDeclined": "O oponente recusou a alteração.",
+    "shareNative": "Compartilhar link",
+    "shareNativeDesc": "Abrir compartilhamento ou copiar um link limpo",
+    "errorRecoveryMsg": "Algo deu errado. Você pode redefinir ajustes ou recarregar.",
+    "errorResetPrefs": "Redefinir",
+    "errorReload": "Recarregar"
   },
   "fr": {
     "name": "Français",
@@ -1471,7 +1506,12 @@ const messages = {
     "assistReqSent": "En attente de l’accord de l’adversaire…",
     "assistReqPrompt": "L’adversaire propose l’aide IA :",
     "assistApproved": "Aide IA mise à jour :",
-    "assistDeclined": "L’adversaire a refusé le changement."
+    "assistDeclined": "L’adversaire a refusé le changement.",
+    "shareNative": "Partager le lien",
+    "shareNativeDesc": "Ouvrir le partage système ou copier un lien propre",
+    "errorRecoveryMsg": "Une erreur est survenue. Réinitialisez les réglages ou rechargez.",
+    "errorResetPrefs": "Réinitialiser",
+    "errorReload": "Recharger"
   },
   "de": {
     "name": "Deutsch",
@@ -1655,7 +1695,12 @@ const messages = {
     "assistReqSent": "Warte auf Zustimmung des Gegners…",
     "assistReqPrompt": "Gegner schlägt KI-Hilfe vor:",
     "assistApproved": "KI-Hilfe aktualisiert:",
-    "assistDeclined": "Gegner hat die Änderung abgelehnt."
+    "assistDeclined": "Gegner hat die Änderung abgelehnt.",
+    "shareNative": "Link teilen",
+    "shareNativeDesc": "Systemteilen öffnen oder sauberen Link kopieren",
+    "errorRecoveryMsg": "Etwas ist schiefgelaufen. Einstellungen zurücksetzen oder neu laden.",
+    "errorResetPrefs": "Zurücksetzen",
+    "errorReload": "Neu laden"
   },
   "it": {
     "name": "Italiano",
@@ -1839,7 +1884,12 @@ const messages = {
     "assistReqSent": "In attesa di conferma dell’avversario…",
     "assistReqPrompt": "L’avversario propone assistenza IA:",
     "assistApproved": "Assistenza IA aggiornata:",
-    "assistDeclined": "L’avversario ha rifiutato la modifica."
+    "assistDeclined": "L’avversario ha rifiutato la modifica.",
+    "shareNative": "Condividi link",
+    "shareNativeDesc": "Apri la condivisione o copia un link pulito",
+    "errorRecoveryMsg": "Qualcosa è andato storto. Reimposta o ricarica la pagina.",
+    "errorResetPrefs": "Reimposta",
+    "errorReload": "Ricarica"
   },
   "ru": {
     "name": "Русский",
@@ -2023,7 +2073,12 @@ const messages = {
     "assistReqSent": "Ожидание согласия соперника…",
     "assistReqPrompt": "Соперник предлагает помощь ИИ:",
     "assistApproved": "Помощь ИИ обновлена:",
-    "assistDeclined": "Соперник отклонил изменение."
+    "assistDeclined": "Соперник отклонил изменение.",
+    "shareNative": "Поделиться ссылкой",
+    "shareNativeDesc": "Открыть меню обмена или скопировать чистую ссылку",
+    "errorRecoveryMsg": "Произошла ошибка. Сбросьте настройки или перезагрузите страницу.",
+    "errorResetPrefs": "Сбросить",
+    "errorReload": "Перезагрузить"
   },
   "tr": {
     "name": "Türkçe",
@@ -2207,7 +2262,12 @@ const messages = {
     "assistReqSent": "Rakibin onayı bekleniyor…",
     "assistReqPrompt": "Rakip bilgisayar desteği öneriyor:",
     "assistApproved": "Bilgisayar desteği güncellendi:",
-    "assistDeclined": "Rakip değişikliği reddetti."
+    "assistDeclined": "Rakip değişikliği reddetti.",
+    "shareNative": "Bağlantıyı paylaş",
+    "shareNativeDesc": "Sistem paylaşımını aç veya temiz bağlantıyı kopyala",
+    "errorRecoveryMsg": "Bir sorun oluştu. Ayarları sıfırlayabilir veya yenileyebilirsiniz.",
+    "errorResetPrefs": "Ayarları sıfırla",
+    "errorReload": "Yenile"
   },
   "ar": {
     "name": "العربية",
@@ -2391,7 +2451,12 @@ const messages = {
     "assistReqSent": "بانتظار موافقة الخصم…",
     "assistReqPrompt": "يقترح الخصم تغيير مساعدة الحاسوب:",
     "assistApproved": "تم تحديث مساعدة الحاسوب:",
-    "assistDeclined": "رفض الخصم تغيير المساعدة."
+    "assistDeclined": "رفض الخصم تغيير المساعدة.",
+    "shareNative": "مشاركة الرابط",
+    "shareNativeDesc": "افتح قائمة المشاركة أو انسخ رابطًا نظيفًا",
+    "errorRecoveryMsg": "حدث خطأ غير متوقع. يمكنك إعادة ضبط الإعدادات أو إعادة التحميل.",
+    "errorResetPrefs": "إعادة الضبط",
+    "errorReload": "إعادة التحميل"
   },
   "hi": {
     "name": "हिन्दी",
@@ -2575,7 +2640,12 @@ const messages = {
     "assistReqSent": "प्रतिद्वंद्वी की स्वीकृति की प्रतीक्षा…",
     "assistReqPrompt": "प्रतिद्वंद्वी ने कंप्यूटर सहायता का प्रस्ताव दिया:",
     "assistApproved": "कंप्यूटर सहायता अपडेट हुई:",
-    "assistDeclined": "प्रतिद्वंद्वी ने बदलाव अस्वीकार किया।"
+    "assistDeclined": "प्रतिद्वंद्वी ने बदलाव अस्वीकार किया।",
+    "shareNative": "लिंक साझा करें",
+    "shareNativeDesc": "सिस्टम शेयर खोलें या साफ़ लिंक कॉपी करें",
+    "errorRecoveryMsg": "कुछ गड़बड़ हो गई। आप सेटिंग रीसेट या रीलोड कर सकते हैं।",
+    "errorResetPrefs": "सेटिंग रीसेट करें",
+    "errorReload": "रीलोड करें"
   },
   "bn": {
     "name": "বাংলা",
@@ -2759,7 +2829,12 @@ const messages = {
     "assistReqSent": "প্রতিপক্ষের সম্মতির অপেক্ষায়…",
     "assistReqPrompt": "প্রতিপক্ষ কম্পিউটার সহায়তার প্রস্তাব দিয়েছে:",
     "assistApproved": "কম্পিউটার সহায়তা আপডেট হয়েছে:",
-    "assistDeclined": "প্রতিপক্ষ পরিবর্তন প্রত্যাখ্যান করেছে।"
+    "assistDeclined": "প্রতিপক্ষ পরিবর্তন প্রত্যাখ্যান করেছে।",
+    "shareNative": "লিঙ্ক শেয়ার করুন",
+    "shareNativeDesc": "সিস্টেম শেয়ার খুলুন বা পরিচ্ছন্ন লিঙ্ক কপি করুন",
+    "errorRecoveryMsg": "কিছু ভুল হয়েছে। সেটিংস রিসেট বা রিলোড করতে পারেন।",
+    "errorResetPrefs": "সেটিংস রিসেট",
+    "errorReload": "রিলোড"
   },
   "id": {
     "name": "Bahasa Indonesia",
@@ -2943,7 +3018,12 @@ const messages = {
     "assistReqSent": "Menunggu persetujuan lawan…",
     "assistReqPrompt": "Lawan mengusulkan bantuan komputer:",
     "assistApproved": "Bantuan komputer diperbarui:",
-    "assistDeclined": "Lawan menolak perubahan bantuan."
+    "assistDeclined": "Lawan menolak perubahan bantuan.",
+    "shareNative": "Bagikan tautan",
+    "shareNativeDesc": "Buka menu berbagi atau salin tautan bersih",
+    "errorRecoveryMsg": "Terjadi kesalahan. Anda dapat mereset pengaturan atau memuat ulang.",
+    "errorResetPrefs": "Reset pengaturan",
+    "errorReload": "Muat ulang"
   },
   "vi": {
     "name": "Tiếng Việt",
@@ -3127,7 +3207,12 @@ const messages = {
     "assistReqSent": "Đang chờ đối thủ đồng ý…",
     "assistReqPrompt": "Đối thủ đề xuất hỗ trợ máy tính:",
     "assistApproved": "Đã cập nhật hỗ trợ máy tính:",
-    "assistDeclined": "Đối thủ đã từ chối thay đổi."
+    "assistDeclined": "Đối thủ đã từ chối thay đổi.",
+    "shareNative": "Chia sẻ liên kết",
+    "shareNativeDesc": "Mở chia sẻ hệ thống hoặc sao chép liên kết gọn",
+    "errorRecoveryMsg": "Đã xảy ra lỗi. Bạn có thể đặt lại cài đặt hoặc tải lại.",
+    "errorResetPrefs": "Đặt lại",
+    "errorReload": "Tải lại"
   },
   "th": {
     "name": "ไทย",
@@ -3311,7 +3396,12 @@ const messages = {
     "assistReqSent": "รอคู่แข่งอนุมัติ…",
     "assistReqPrompt": "คู่แข่งเสนอเปลี่ยนตัวช่วยคอมพิวเตอร์:",
     "assistApproved": "อัปเดตตัวช่วยคอมพิวเตอร์แล้ว:",
-    "assistDeclined": "คู่แข่งปฏิเสธการเปลี่ยนแปลง"
+    "assistDeclined": "คู่แข่งปฏิเสธการเปลี่ยนแปลง",
+    "shareNative": "แชร์ลิงก์",
+    "shareNativeDesc": "เปิดเมนูแชร์ของระบบหรือคัดลอกลิงก์สะอาด",
+    "errorRecoveryMsg": "เกิดข้อผิดพลาด คุณสามารถรีเซ็ตการตั้งค่าหรือโหลดใหม่ได้",
+    "errorResetPrefs": "รีเซ็ตการตั้งค่า",
+    "errorReload": "โหลดใหม่"
   }
 };
 

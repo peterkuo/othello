@@ -6,6 +6,9 @@
   <meta name="author" content="TaiOne">
   <meta name="theme-color" content="#f4f1e8">
   <meta name="description" content="Othello / Reversi — offline-ready board game with 6-level Bitboard AI, exact 14-empty endgame solver, classic study library, endgame setup, and WebRTC P2P multiplayer.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Othello">
+  <meta property="og:description" content="Othello / Reversi — offline-ready board game with 6-level Bitboard AI, exact 14-empty endgame solver, classic study library, endgame setup, and WebRTC P2P multiplayer.">
   <title>Othello</title>
   <meta name="robots" content="noindex">
   <style>
@@ -16,12 +19,14 @@
   --btn: #e7e2d5;
   --btn-active: #dcd5c4;
   --ink: #2c2a26;
-  --muted: #6c655a;
+  --muted: #5f584e;
   --line: #d6cfc0;
   --accent: #38574a;
   --accent-ink: #ffffff;
   --danger: #9e3a32;
   --gold: #c8962e;
+  --radius: 12px;
+  --tap-min: 44px;
   --top-gap: 24px;
   background: var(--bg);
   color: var(--ink);
@@ -129,6 +134,7 @@ button, select, input, #offline {
   border: 0;
   border-radius: 10px;
   touch-action: manipulation;
+  transition: background-color 0.14s ease, border-color 0.14s ease, transform 0.08s ease;
 }
 
 button, select, #offline {
@@ -147,12 +153,30 @@ button, select, #offline {
 select {
   font-size: 0.85rem;
   max-width: 9.2rem;
+  min-height: var(--tap-min);
+  border: 1px solid var(--line);
 }
 
 #language { max-width: 7.4rem; }
-#quickShareBtn, #help { width: 36px; padding: 0; flex-shrink: 0; font-weight: 700; }
+#quickShareBtn, #help {
+  width: var(--tap-min);
+  height: var(--tap-min);
+  min-width: var(--tap-min);
+  min-height: var(--tap-min);
+  padding: 0;
+  flex-shrink: 0;
+  font-weight: 700;
+  border: 1px solid var(--line);
+}
 
-button:active:not(:disabled) { background: var(--btn-active); }
+@media (hover: hover) {
+  button:hover:not(:disabled), select:hover:not(:disabled), #offline:hover { filter: brightness(0.96); }
+  .menu-item:hover:not(:disabled), .study-item:hover:not(:disabled), .move-chip:hover:not(:disabled) {
+    border-color: var(--accent);
+  }
+}
+
+button:active:not(:disabled) { background: var(--btn-active); transform: scale(0.98); }
 button:disabled { opacity: 0.42; cursor: default; }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 
@@ -406,7 +430,7 @@ button:disabled { opacity: 0.42; cursor: default; }
 .move-slot {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  border-radius: 12px;
+  border-radius: var(--radius);
   border: 1px solid var(--line);
   background: var(--surface);
   overflow: hidden;
@@ -415,7 +439,7 @@ button:disabled { opacity: 0.42; cursor: default; }
 .move-slot button {
   border-radius: 0;
   background: transparent;
-  min-height: 42px;
+  min-height: var(--tap-min);
   padding: 5px 4px;
   min-width: 0;
 }
@@ -426,7 +450,7 @@ button:disabled { opacity: 0.42; cursor: default; }
 .eval-slot {
   display: grid;
   grid-template-columns: 1.25fr 1fr;
-  border-radius: 12px;
+  border-radius: var(--radius);
   border: 1px solid var(--line);
   background: var(--surface);
   overflow: hidden;
@@ -435,7 +459,7 @@ button:disabled { opacity: 0.42; cursor: default; }
 .eval-slot button {
   border-radius: 0;
   background: transparent;
-  min-height: 42px;
+  min-height: var(--tap-min);
   padding: 5px 8px;
   min-width: 0;
 }
@@ -445,10 +469,11 @@ button:disabled { opacity: 0.42; cursor: default; }
 }
 
 .eval-mini-sel {
+  border: 0;
   border-radius: 0;
   border-inline-start: 1px solid var(--line);
   background: var(--surface);
-  min-height: 42px;
+  min-height: var(--tap-min);
   max-width: none;
   width: 100%;
   font-size: 0.84rem;
@@ -461,8 +486,8 @@ button:disabled { opacity: 0.42; cursor: default; }
 }
 
 .end-slot button {
-  min-height: 42px;
-  border-radius: 12px;
+  min-height: var(--tap-min);
+  border-radius: var(--radius);
   background: var(--surface);
   border: 1px solid var(--line);
   min-width: 0;
@@ -496,7 +521,7 @@ button:disabled { opacity: 0.42; cursor: default; }
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 5px;
 }
-.setup-actions button { min-height: 38px; font-size: 0.8rem; padding: 4px; min-width: 0; }
+.setup-actions button { min-height: var(--tap-min); font-size: 0.8rem; padding: 4px; min-width: 0; }
 
 .pill-btn {
   flex: 1 1 auto;
@@ -540,7 +565,7 @@ button:disabled { opacity: 0.42; cursor: default; }
 .study-controls button {
   flex-direction: column;
   gap: 1px;
-  min-height: 42px;
+  min-height: var(--tap-min);
   padding: 4px 2px;
   background: var(--bg);
   border: 1px solid var(--line);
@@ -562,13 +587,13 @@ dialog {
   width: min(92vw, 28rem);
   max-height: 86dvh;
   overflow: auto;
-  border: 0;
+  border: 1px solid var(--line);
   border-radius: 18px;
   background: #fffef9;
   padding: 18px;
   box-shadow: 0 18px 40px rgba(34, 28, 18, 0.24);
 }
-dialog::backdrop { background: rgba(38, 45, 41, 0.38); }
+dialog::backdrop { background: rgba(38, 45, 41, 0.38); backdrop-filter: blur(2px); }
 
 .dialog-head {
   display: flex;
@@ -582,7 +607,7 @@ h3 { margin: 0.8rem 0 0.35rem; font-size: 0.96rem; }
 p { margin: 0.35rem 0; }
 .muted { color: var(--muted); font-size: 0.84rem; }
 
-.icon-close { width: 38px; height: 38px; font-size: 1.25rem; padding: 0; }
+.icon-close { width: var(--tap-min); height: var(--tap-min); min-width: var(--tap-min); min-height: var(--tap-min); font-size: 1.25rem; padding: 0; flex-shrink: 0; }
 
 .menu-stack { display: grid; gap: 8px; }
 .menu-item {
@@ -618,7 +643,7 @@ p { margin: 0.35rem 0; }
 .toggle-row input { width: 20px; height: 20px; accent-color: var(--accent); }
 
 .btn-row { display: flex; gap: 8px; flex-wrap: wrap; }
-.small-btn { flex: 1 1 0; min-height: 38px; font-size: 0.86rem; font-weight: 600; }
+.small-btn { flex: 1 1 0; min-height: var(--tap-min); font-size: 0.86rem; font-weight: 600; }
 
 .study-search {
   width: 100%;
@@ -650,7 +675,7 @@ p { margin: 0.35rem 0; }
 #roomInput {
   flex: 1 1 auto;
   min-width: 0;
-  min-height: 42px;
+  min-height: var(--tap-min);
   padding: 6px 12px;
   background: var(--bg);
   border: 1px solid var(--line);
@@ -701,15 +726,54 @@ p { margin: 0.35rem 0; }
   font-weight: 600;
   box-shadow: 0 8px 22px rgba(0, 0, 0, 0.25);
   max-width: min(88vw, 22rem);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.16s ease;
+}
+.app-toast.is-visible { opacity: 1; }
+
+/* Global error recovery banner */
+.error-banner {
+  position: fixed;
+  left: 50%;
+  bottom: max(12px, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  width: min(94vw, 32rem);
+  z-index: 9000;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: var(--radius);
+  background: #fdf2e6;
+  border: 1px solid #d4a36a;
+  color: #4f2f08;
+  font-size: 0.84rem;
+  font-weight: 600;
+  box-shadow: 0 10px 28px rgba(34, 28, 18, 0.22);
+}
+.error-banner-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-inline-start: auto;
+}
+.error-banner-actions .small-btn {
+  flex: 0 0 auto;
+  min-height: var(--tap-min);
+  padding: 4px 10px;
+  font-size: 0.82rem;
 }
 
 /* Help / Install / Version history */
-#offline { display: block; margin-top: 0.8rem; text-align: center; overflow-wrap: anywhere; }
+#offline { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 6px; min-height: var(--tap-min); margin-top: 0.8rem; text-align: center; overflow-wrap: anywhere; border: 1px solid var(--line); }
 footer { border-top: 1px solid var(--line); margin-top: 1.2rem; padding-top: 0.8rem; font-size: 0.88rem; }
 footer a, summary { color: var(--accent); cursor: pointer; }
 pre { white-space: pre-wrap; overflow-wrap: anywhere; }
 #update[hidden] { display: none; }
-#update { max-width: 100%; padding: 8px 12px; border-radius: 10px; background: var(--btn); overflow-wrap: anywhere; }
+#update { max-width: 100%; min-height: var(--tap-min); padding: 8px 12px; border-radius: 10px; background: var(--btn); overflow-wrap: anywhere; border: 1px solid var(--line); }
 #update:disabled { opacity: 0.6; }
 #updateStatus:not(:empty) { display: block; margin-block: 6px; font-size: 0.9rem; }
 #versions { margin-block: 1rem; border-block: 1px solid var(--line); overflow-wrap: anywhere; }
@@ -721,7 +785,7 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere; }
 #pastVersions li { display: flex; align-items: center; gap: 6px; padding: 8px 0; border-top: 1px solid var(--line); flex-wrap: wrap; }
 #pastVersions div { flex: 1 0 6rem; font-weight: 600; font-variant-numeric: tabular-nums; }
 #pastVersions time { display: block; font-weight: 400; font-size: 0.84rem; color: var(--muted); }
-#pastVersions a, #allVersions { display: flex; align-items: center; justify-content: center; font: inherit; color: inherit; background: var(--btn); text-decoration: none; padding: 8px 12px; border-radius: 12px; min-width: 48px; min-height: 42px; text-align: center; }
+#pastVersions a, #allVersions { display: flex; align-items: center; justify-content: center; font: inherit; color: inherit; background: var(--btn); text-decoration: none; padding: 8px 12px; border-radius: var(--radius); min-width: 48px; min-height: var(--tap-min); text-align: center; }
 #pastVersions span { display: flex; flex-wrap: wrap; gap: 6px; flex: 2 0 max-content; max-width: 100%; }
 #pastVersions a { flex: 1 0 auto; min-width: 4rem; max-width: 100%; }
 #allVersions { width: 100%; margin-top: 4px; cursor: pointer; }
@@ -740,8 +804,8 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere; }
   main {
     width: 100%;
     height: 100%;
-    max-width: min(100%, calc((100dvh - env(safe-area-inset-top, 0px) - var(--top-gap) - 16px) + 19.5rem));
-    grid-template-columns: minmax(0, 1fr) 17.5rem;
+    max-width: min(100%, calc((100dvh - env(safe-area-inset-top, 0px) - var(--top-gap) - 16px) + 21rem));
+    grid-template-columns: minmax(0, 1fr) 19rem;
     grid-template-rows: auto auto minmax(0, 1fr) auto;
     column-gap: 18px;
     row-gap: 7px;
@@ -825,6 +889,15 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere; }
   #levelSelect { max-width: 7.2rem; font-size: 0.8rem; }
   #language { max-width: 5.4rem; font-size: 0.8rem; }
   .btn-label { font-size: 0.78rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 </style>
 </head>
@@ -1077,6 +1150,10 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere; }
           <button id="shareRoomQrBtn" type="button" class="small-btn" data-text="showRoomQr">Room QR</button>
         </div>
       </div>
+      <button id="shareNativeBtn" type="button" class="menu-item">
+        <strong data-text="shareNative">Share link</strong>
+        <span data-text="shareNativeDesc">Open system share sheet or copy a clean link</span>
+      </button>
       <button id="shareBoardImgBtn" type="button" class="menu-item">
         <strong data-text="shareBoardImg">Share board image + link</strong>
         <span data-text="shareBoardImgDesc">Save or share a PNG snapshot with playable URL</span>
@@ -1230,9 +1307,17 @@ SOFTWARE.</pre></details>
     </footer>
   </dialog>
 
+  <div id="errorBanner" class="error-banner" hidden role="alert">
+    <span data-text="errorRecoveryMsg">Something went wrong. You can reset settings or reload.</span>
+    <div class="error-banner-actions">
+      <button id="errorResetBtn" type="button" class="small-btn" data-text="errorResetPrefs">Reset settings</button>
+      <button id="errorReloadBtn" type="button" class="small-btn primary-btn" data-text="errorReload">Reload</button>
+      <button id="errorDismissBtn" type="button" class="icon-close" aria-label="Close">×</button>
+    </div>
+  </div>
   <div id="appToast" class="app-toast" popover="manual" role="status" aria-live="polite"></div>
 <script>
-const RELEASE = 'v001';
+const RELEASE = 'v002';
 </script>
 <script>
 'use strict';
@@ -1420,7 +1505,12 @@ const messages = {
     "assistReqSent": "Waiting for opponent to approve…",
     "assistReqPrompt": "Opponent proposes computer assist:",
     "assistApproved": "Computer assist updated:",
-    "assistDeclined": "Opponent declined the assist change."
+    "assistDeclined": "Opponent declined the assist change.",
+    "shareNative": "Share link",
+    "shareNativeDesc": "Open system share sheet or copy a clean link",
+    "errorRecoveryMsg": "Something went wrong. You can reset settings or reload.",
+    "errorResetPrefs": "Reset settings",
+    "errorReload": "Reload"
   },
   "zh-TW": {
     "name": "繁體中文",
@@ -1604,7 +1694,12 @@ const messages = {
     "assistReqSent": "已送出提議，等待對手同意…",
     "assistReqPrompt": "對手提議變更電腦輔助：",
     "assistApproved": "雙方已同意變更電腦輔助：",
-    "assistDeclined": "對手婉拒了輔助設定變更。"
+    "assistDeclined": "對手婉拒了輔助設定變更。",
+    "shareNative": "分享連結",
+    "shareNativeDesc": "開啟系統分享或複製乾淨網址",
+    "errorRecoveryMsg": "發生未預期的錯誤，可重設設定或重新載入。",
+    "errorResetPrefs": "重設設定",
+    "errorReload": "重新載入"
   },
   "zh-CN": {
     "name": "简体中文",
@@ -1788,7 +1883,12 @@ const messages = {
     "assistReqSent": "已发送提议，等待对手同意…",
     "assistReqPrompt": "对手提议变更电脑辅助：",
     "assistApproved": "双方已同意变更电脑辅助：",
-    "assistDeclined": "对手婉拒了辅助设置变更。"
+    "assistDeclined": "对手婉拒了辅助设置变更。",
+    "shareNative": "分享链接",
+    "shareNativeDesc": "打开系统分享或复制干净网址",
+    "errorRecoveryMsg": "发生未预期的错误，可重置设置或重新加载。",
+    "errorResetPrefs": "重置设置",
+    "errorReload": "重新加载"
   },
   "ja": {
     "name": "日本語",
@@ -1972,7 +2072,12 @@ const messages = {
     "assistReqSent": "相手の承認を待っています…",
     "assistReqPrompt": "相手がAI補助の変更を提案しています：",
     "assistApproved": "AI補助を更新しました：",
-    "assistDeclined": "相手が補助設定の変更を拒否しました。"
+    "assistDeclined": "相手が補助設定の変更を拒否しました。",
+    "shareNative": "リンクを共有",
+    "shareNativeDesc": "共有メニューを開くか、URLをコピー",
+    "errorRecoveryMsg": "問題が発生しました。設定を初期化するか再読み込みできます。",
+    "errorResetPrefs": "設定をリセット",
+    "errorReload": "再読み込み"
   },
   "ko": {
     "name": "한국어",
@@ -2156,7 +2261,12 @@ const messages = {
     "assistReqSent": "상대의 승인을 기다리는 중…",
     "assistReqPrompt": "상대가 AI 보조 변경을 제안했습니다:",
     "assistApproved": "AI 보조가 변경되었습니다:",
-    "assistDeclined": "상대가 보조 설정 변경을 거절했습니다."
+    "assistDeclined": "상대가 보조 설정 변경을 거절했습니다.",
+    "shareNative": "링크 공유",
+    "shareNativeDesc": "시스템 공유를 열거나 깔끔한 링크를 복사",
+    "errorRecoveryMsg": "문제가 발생했습니다. 설정을 초기화하거나 새로고침하세요.",
+    "errorResetPrefs": "설정 초기화",
+    "errorReload": "새로고침"
   },
   "es": {
     "name": "Español",
@@ -2340,7 +2450,12 @@ const messages = {
     "assistReqSent": "Esperando aprobación del rival…",
     "assistReqPrompt": "El rival propone asistencia IA:",
     "assistApproved": "Asistencia IA actualizada:",
-    "assistDeclined": "El rival rechazó el cambio."
+    "assistDeclined": "El rival rechazó el cambio.",
+    "shareNative": "Compartir enlace",
+    "shareNativeDesc": "Abre el menú compartir o copia un enlace limpio",
+    "errorRecoveryMsg": "Algo salió mal. Puedes restablecer ajustes o recargar.",
+    "errorResetPrefs": "Restablecer",
+    "errorReload": "Recargar"
   },
   "pt": {
     "name": "Português",
@@ -2524,7 +2639,12 @@ const messages = {
     "assistReqSent": "Aguardando aprovação do oponente…",
     "assistReqPrompt": "O oponente propôs assistência IA:",
     "assistApproved": "Assistência IA atualizada:",
-    "assistDeclined": "O oponente recusou a alteração."
+    "assistDeclined": "O oponente recusou a alteração.",
+    "shareNative": "Compartilhar link",
+    "shareNativeDesc": "Abrir compartilhamento ou copiar um link limpo",
+    "errorRecoveryMsg": "Algo deu errado. Você pode redefinir ajustes ou recarregar.",
+    "errorResetPrefs": "Redefinir",
+    "errorReload": "Recarregar"
   },
   "fr": {
     "name": "Français",
@@ -2708,7 +2828,12 @@ const messages = {
     "assistReqSent": "En attente de l’accord de l’adversaire…",
     "assistReqPrompt": "L’adversaire propose l’aide IA :",
     "assistApproved": "Aide IA mise à jour :",
-    "assistDeclined": "L’adversaire a refusé le changement."
+    "assistDeclined": "L’adversaire a refusé le changement.",
+    "shareNative": "Partager le lien",
+    "shareNativeDesc": "Ouvrir le partage système ou copier un lien propre",
+    "errorRecoveryMsg": "Une erreur est survenue. Réinitialisez les réglages ou rechargez.",
+    "errorResetPrefs": "Réinitialiser",
+    "errorReload": "Recharger"
   },
   "de": {
     "name": "Deutsch",
@@ -2892,7 +3017,12 @@ const messages = {
     "assistReqSent": "Warte auf Zustimmung des Gegners…",
     "assistReqPrompt": "Gegner schlägt KI-Hilfe vor:",
     "assistApproved": "KI-Hilfe aktualisiert:",
-    "assistDeclined": "Gegner hat die Änderung abgelehnt."
+    "assistDeclined": "Gegner hat die Änderung abgelehnt.",
+    "shareNative": "Link teilen",
+    "shareNativeDesc": "Systemteilen öffnen oder sauberen Link kopieren",
+    "errorRecoveryMsg": "Etwas ist schiefgelaufen. Einstellungen zurücksetzen oder neu laden.",
+    "errorResetPrefs": "Zurücksetzen",
+    "errorReload": "Neu laden"
   },
   "it": {
     "name": "Italiano",
@@ -3076,7 +3206,12 @@ const messages = {
     "assistReqSent": "In attesa di conferma dell’avversario…",
     "assistReqPrompt": "L’avversario propone assistenza IA:",
     "assistApproved": "Assistenza IA aggiornata:",
-    "assistDeclined": "L’avversario ha rifiutato la modifica."
+    "assistDeclined": "L’avversario ha rifiutato la modifica.",
+    "shareNative": "Condividi link",
+    "shareNativeDesc": "Apri la condivisione o copia un link pulito",
+    "errorRecoveryMsg": "Qualcosa è andato storto. Reimposta o ricarica la pagina.",
+    "errorResetPrefs": "Reimposta",
+    "errorReload": "Ricarica"
   },
   "ru": {
     "name": "Русский",
@@ -3260,7 +3395,12 @@ const messages = {
     "assistReqSent": "Ожидание согласия соперника…",
     "assistReqPrompt": "Соперник предлагает помощь ИИ:",
     "assistApproved": "Помощь ИИ обновлена:",
-    "assistDeclined": "Соперник отклонил изменение."
+    "assistDeclined": "Соперник отклонил изменение.",
+    "shareNative": "Поделиться ссылкой",
+    "shareNativeDesc": "Открыть меню обмена или скопировать чистую ссылку",
+    "errorRecoveryMsg": "Произошла ошибка. Сбросьте настройки или перезагрузите страницу.",
+    "errorResetPrefs": "Сбросить",
+    "errorReload": "Перезагрузить"
   },
   "tr": {
     "name": "Türkçe",
@@ -3444,7 +3584,12 @@ const messages = {
     "assistReqSent": "Rakibin onayı bekleniyor…",
     "assistReqPrompt": "Rakip bilgisayar desteği öneriyor:",
     "assistApproved": "Bilgisayar desteği güncellendi:",
-    "assistDeclined": "Rakip değişikliği reddetti."
+    "assistDeclined": "Rakip değişikliği reddetti.",
+    "shareNative": "Bağlantıyı paylaş",
+    "shareNativeDesc": "Sistem paylaşımını aç veya temiz bağlantıyı kopyala",
+    "errorRecoveryMsg": "Bir sorun oluştu. Ayarları sıfırlayabilir veya yenileyebilirsiniz.",
+    "errorResetPrefs": "Ayarları sıfırla",
+    "errorReload": "Yenile"
   },
   "ar": {
     "name": "العربية",
@@ -3628,7 +3773,12 @@ const messages = {
     "assistReqSent": "بانتظار موافقة الخصم…",
     "assistReqPrompt": "يقترح الخصم تغيير مساعدة الحاسوب:",
     "assistApproved": "تم تحديث مساعدة الحاسوب:",
-    "assistDeclined": "رفض الخصم تغيير المساعدة."
+    "assistDeclined": "رفض الخصم تغيير المساعدة.",
+    "shareNative": "مشاركة الرابط",
+    "shareNativeDesc": "افتح قائمة المشاركة أو انسخ رابطًا نظيفًا",
+    "errorRecoveryMsg": "حدث خطأ غير متوقع. يمكنك إعادة ضبط الإعدادات أو إعادة التحميل.",
+    "errorResetPrefs": "إعادة الضبط",
+    "errorReload": "إعادة التحميل"
   },
   "hi": {
     "name": "हिन्दी",
@@ -3812,7 +3962,12 @@ const messages = {
     "assistReqSent": "प्रतिद्वंद्वी की स्वीकृति की प्रतीक्षा…",
     "assistReqPrompt": "प्रतिद्वंद्वी ने कंप्यूटर सहायता का प्रस्ताव दिया:",
     "assistApproved": "कंप्यूटर सहायता अपडेट हुई:",
-    "assistDeclined": "प्रतिद्वंद्वी ने बदलाव अस्वीकार किया।"
+    "assistDeclined": "प्रतिद्वंद्वी ने बदलाव अस्वीकार किया।",
+    "shareNative": "लिंक साझा करें",
+    "shareNativeDesc": "सिस्टम शेयर खोलें या साफ़ लिंक कॉपी करें",
+    "errorRecoveryMsg": "कुछ गड़बड़ हो गई। आप सेटिंग रीसेट या रीलोड कर सकते हैं।",
+    "errorResetPrefs": "सेटिंग रीसेट करें",
+    "errorReload": "रीलोड करें"
   },
   "bn": {
     "name": "বাংলা",
@@ -3996,7 +4151,12 @@ const messages = {
     "assistReqSent": "প্রতিপক্ষের সম্মতির অপেক্ষায়…",
     "assistReqPrompt": "প্রতিপক্ষ কম্পিউটার সহায়তার প্রস্তাব দিয়েছে:",
     "assistApproved": "কম্পিউটার সহায়তা আপডেট হয়েছে:",
-    "assistDeclined": "প্রতিপক্ষ পরিবর্তন প্রত্যাখ্যান করেছে।"
+    "assistDeclined": "প্রতিপক্ষ পরিবর্তন প্রত্যাখ্যান করেছে।",
+    "shareNative": "লিঙ্ক শেয়ার করুন",
+    "shareNativeDesc": "সিস্টেম শেয়ার খুলুন বা পরিচ্ছন্ন লিঙ্ক কপি করুন",
+    "errorRecoveryMsg": "কিছু ভুল হয়েছে। সেটিংস রিসেট বা রিলোড করতে পারেন।",
+    "errorResetPrefs": "সেটিংস রিসেট",
+    "errorReload": "রিলোড"
   },
   "id": {
     "name": "Bahasa Indonesia",
@@ -4180,7 +4340,12 @@ const messages = {
     "assistReqSent": "Menunggu persetujuan lawan…",
     "assistReqPrompt": "Lawan mengusulkan bantuan komputer:",
     "assistApproved": "Bantuan komputer diperbarui:",
-    "assistDeclined": "Lawan menolak perubahan bantuan."
+    "assistDeclined": "Lawan menolak perubahan bantuan.",
+    "shareNative": "Bagikan tautan",
+    "shareNativeDesc": "Buka menu berbagi atau salin tautan bersih",
+    "errorRecoveryMsg": "Terjadi kesalahan. Anda dapat mereset pengaturan atau memuat ulang.",
+    "errorResetPrefs": "Reset pengaturan",
+    "errorReload": "Muat ulang"
   },
   "vi": {
     "name": "Tiếng Việt",
@@ -4364,7 +4529,12 @@ const messages = {
     "assistReqSent": "Đang chờ đối thủ đồng ý…",
     "assistReqPrompt": "Đối thủ đề xuất hỗ trợ máy tính:",
     "assistApproved": "Đã cập nhật hỗ trợ máy tính:",
-    "assistDeclined": "Đối thủ đã từ chối thay đổi."
+    "assistDeclined": "Đối thủ đã từ chối thay đổi.",
+    "shareNative": "Chia sẻ liên kết",
+    "shareNativeDesc": "Mở chia sẻ hệ thống hoặc sao chép liên kết gọn",
+    "errorRecoveryMsg": "Đã xảy ra lỗi. Bạn có thể đặt lại cài đặt hoặc tải lại.",
+    "errorResetPrefs": "Đặt lại",
+    "errorReload": "Tải lại"
   },
   "th": {
     "name": "ไทย",
@@ -4548,7 +4718,12 @@ const messages = {
     "assistReqSent": "รอคู่แข่งอนุมัติ…",
     "assistReqPrompt": "คู่แข่งเสนอเปลี่ยนตัวช่วยคอมพิวเตอร์:",
     "assistApproved": "อัปเดตตัวช่วยคอมพิวเตอร์แล้ว:",
-    "assistDeclined": "คู่แข่งปฏิเสธการเปลี่ยนแปลง"
+    "assistDeclined": "คู่แข่งปฏิเสธการเปลี่ยนแปลง",
+    "shareNative": "แชร์ลิงก์",
+    "shareNativeDesc": "เปิดเมนูแชร์ของระบบหรือคัดลอกลิงก์สะอาด",
+    "errorRecoveryMsg": "เกิดข้อผิดพลาด คุณสามารถรีเซ็ตการตั้งค่าหรือโหลดใหม่ได้",
+    "errorResetPrefs": "รีเซ็ตการตั้งค่า",
+    "errorReload": "โหลดใหม่"
   }
 };
 
@@ -8275,6 +8450,18 @@ const OthelloApp = (() => {
   const LANG_KEY = 'othello.language';
   const SOUND_KEY = 'othello.sound';
   const THEME_KEY = 'othello.theme';
+  const PREFS_KEY = 'othello.prefs';
+  const PREFS_SCHEMA_VERSION = 1;
+
+  const safeGet = key => {
+    try { return localStorage.getItem(key); } catch { return null; }
+  };
+  const safeSet = (key, val) => {
+    try { localStorage.setItem(key, val); } catch {}
+  };
+  const safeRemove = key => {
+    try { localStorage.removeItem(key); } catch {}
+  };
 
   const BOARD_THEMES = {
     classic: { felt: '#225e42', cell: '#246245', last: '#2e7553', grid: '#16422d', border: '#133a27', coord: '#b8d7c5', star: '#133a27' },
@@ -8296,19 +8483,65 @@ const OthelloApp = (() => {
   const boardSvg = el('boardSvg');
   const appToast = el('appToast');
 
-  let langChoice = matchLanguage(new URLSearchParams(location.search).get('lang'));
-  try { langChoice ||= matchLanguage(localStorage.getItem(LANG_KEY)); } catch {}
+  const errorBanner = el('errorBanner');
 
-  let soundEnabled = true;
-  try {
-    if (localStorage.getItem(SOUND_KEY) === '0') soundEnabled = false;
-  } catch {}
+  function loadPrefs() {
+    let lang = null;
+    let sound = true;
+    let theme = 'classic';
+    const raw = safeGet(PREFS_KEY);
+    if (raw) {
+      try {
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === 'object' && parsed.schemaVersion === PREFS_SCHEMA_VERSION) {
+          lang = matchLanguage(parsed.lang);
+          if (typeof parsed.sound === 'boolean') sound = parsed.sound;
+          if (typeof parsed.theme === 'string' && BOARD_THEMES[parsed.theme]) theme = parsed.theme;
+          return { lang, sound, theme };
+        }
+      } catch {}
+    }
+    lang = matchLanguage(safeGet(LANG_KEY));
+    if (safeGet(SOUND_KEY) === '0') sound = false;
+    const savedTheme = safeGet(THEME_KEY);
+    if (savedTheme && BOARD_THEMES[savedTheme]) theme = savedTheme;
+    return { lang, sound, theme };
+  }
 
-  let boardTheme = 'classic';
-  try {
-    const savedTheme = localStorage.getItem(THEME_KEY);
-    if (savedTheme && BOARD_THEMES[savedTheme]) boardTheme = savedTheme;
-  } catch {}
+  function savePrefs() {
+    safeSet(PREFS_KEY, JSON.stringify({
+      schemaVersion: PREFS_SCHEMA_VERSION,
+      lang: langChoice || null,
+      sound: soundEnabled,
+      theme: boardTheme
+    }));
+    if (langChoice) safeSet(LANG_KEY, langChoice);
+    else safeRemove(LANG_KEY);
+    safeSet(SOUND_KEY, soundEnabled ? '1' : '0');
+    safeSet(THEME_KEY, boardTheme);
+  }
+
+  function resetPrefs() {
+    safeRemove(PREFS_KEY);
+    safeRemove(LANG_KEY);
+    safeRemove(SOUND_KEY);
+    safeRemove(THEME_KEY);
+  }
+
+  function showErrorBanner(ev) {
+    if (!errorBanner) return;
+    const msg = String((ev && (ev.message || (ev.reason && ev.reason.message) || ev.reason)) || '');
+    if (msg.includes('ResizeObserver')) return;
+    errorBanner.hidden = false;
+  }
+
+  window.addEventListener('error', showErrorBanner);
+  window.addEventListener('unhandledrejection', showErrorBanner);
+
+  const savedPrefs = loadPrefs();
+  let langChoice = matchLanguage(new URLSearchParams(location.search).get('lang')) || savedPrefs.lang;
+  let soundEnabled = savedPrefs.sound;
+  let boardTheme = savedPrefs.theme;
 
   let mode = 'ai'; // 'ai' | 'local' | 'online' | 'study' | 'setup'
   let aiLevel = 4;
@@ -8349,15 +8582,19 @@ const OthelloApp = (() => {
   let pvpReqSeq = 0;
 
   let toastTimer = null;
+  let toastHideTimer = null;
   function showToast(text, anchorEl) {
     if (!appToast) return;
     appToast.textContent = text;
+    if (toastTimer) clearTimeout(toastTimer);
+    if (toastHideTimer) clearTimeout(toastHideTimer);
     try {
       if (appToast.matches(':popover-open')) appToast.hidePopover();
       appToast.showPopover();
     } catch {
       appToast.style.display = 'block';
     }
+    appToast.classList.add('is-visible');
     const vw = window.innerWidth;
     const vh = window.innerHeight;
     const tw = appToast.offsetWidth || 160;
@@ -8377,9 +8614,11 @@ const OthelloApp = (() => {
     appToast.style.left = left + 'px';
     appToast.style.top = top + 'px';
 
-    if (toastTimer) clearTimeout(toastTimer);
     toastTimer = setTimeout(() => {
-      try { appToast.hidePopover(); } catch { appToast.style.display = 'none'; }
+      appToast.classList.remove('is-visible');
+      toastHideTimer = setTimeout(() => {
+        try { appToast.hidePopover(); } catch { appToast.style.display = 'none'; }
+      }, 180);
     }, 1800);
   }
 
@@ -8418,7 +8657,7 @@ const OthelloApp = (() => {
 
   function applyTheme(themeKey) {
     boardTheme = BOARD_THEMES[themeKey] ? themeKey : 'classic';
-    try { localStorage.setItem(THEME_KEY, boardTheme); } catch {}
+    savePrefs();
     el('boardWrap').dataset.theme = boardTheme;
     el('helpThemeSelect').value = boardTheme;
     el('modesThemeSelect').value = boardTheme;
@@ -8447,6 +8686,7 @@ const OthelloApp = (() => {
     }
     el('closePvp').setAttribute('aria-label', dict.close);
     el('closeIo').setAttribute('aria-label', dict.close);
+    if (el('errorDismissBtn')) el('errorDismissBtn').setAttribute('aria-label', dict.close);
     el('levelSelect').setAttribute('aria-label', dict.level);
     el('quickShareBtn').setAttribute('aria-label', t('share'));
     el('quickShareBtn').setAttribute('title', t('share'));
@@ -9297,18 +9537,48 @@ const OthelloApp = (() => {
     qrDialog.showModal();
   }
 
+  function buildCleanShareUrl() {
+    const cur = activeBoardState();
+    const isInitial = mode !== 'setup' && mode !== 'study' && cur.moveNumber === 0;
+    if (isInitial) {
+      return location.protocol === 'file:'
+        ? 'https://peterkuo.github.io/othello/'
+        : location.origin + location.pathname;
+    }
+    return buildPositionUrl();
+  }
+
+  async function shareNativeOrCopy(anchorBtn) {
+    const url = buildCleanShareUrl();
+    if (navigator.share) {
+      try {
+        await navigator.share({ title: t('title'), url });
+        return;
+      } catch (err) {
+        if (err && err.name === 'AbortError') return;
+      }
+    }
+    await copyTextWithToast(url, anchorBtn);
+  }
+
   async function copyTextWithToast(text, anchorBtn) {
     try {
       await navigator.clipboard.writeText(text);
       showToast(t('copied'), anchorBtn);
-    } catch {
-      const ta = document.createElement('textarea');
-      ta.value = text;
-      document.body.appendChild(ta);
-      ta.select();
-      try { document.execCommand('copy'); showToast(t('copied'), anchorBtn); } catch {}
-      document.body.removeChild(ta);
-    }
+      return;
+    } catch {}
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '-9999px';
+    ta.style.left = '-9999px';
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      if (document.execCommand('copy')) showToast(t('copied'), anchorBtn);
+    } catch {}
+    document.body.removeChild(ta);
   }
 
   async function exportBoardPng(anchorBtn) {
@@ -9341,7 +9611,9 @@ const OthelloApp = (() => {
             try {
               await navigator.share({ title: t('title'), url, files: [file] });
               return;
-            } catch {}
+            } catch (err) {
+              if (err && err.name === 'AbortError') return;
+            }
           }
           const dlUrl = URL.createObjectURL(pngBlob);
           const a = document.createElement('a');
@@ -9556,10 +9828,7 @@ const OthelloApp = (() => {
   function bindEvents() {
     language.onchange = () => {
       langChoice = matchLanguage(language.value);
-      try {
-        if (langChoice) localStorage.setItem(LANG_KEY, langChoice);
-        else localStorage.removeItem(LANG_KEY);
-      } catch {}
+      savePrefs();
       if (location.protocol !== 'file:') {
         const url = new URL(location.href);
         url.searchParams.delete('lang');
@@ -9572,7 +9841,7 @@ const OthelloApp = (() => {
     el('help').onclick = () => helpDialog.showModal();
     el('soundToggle').onchange = e => {
       soundEnabled = Boolean(e.target.checked);
-      try { localStorage.setItem(SOUND_KEY, soundEnabled ? '1' : '0'); } catch {}
+      savePrefs();
       if (soundEnabled) playDiscSound(2);
     };
 
@@ -9793,6 +10062,7 @@ const OthelloApp = (() => {
     };
 
     // Share Dialog controls
+    el('shareNativeBtn').onclick = e => shareNativeOrCopy(e.currentTarget);
     el('shareBoardImgBtn').onclick = e => exportBoardPng(e.currentTarget);
     el('shareShowQrBtn').onclick = () => { shareDialog.close(); openQrPopup(buildPositionUrl()); };
     el('shareCopyLinkBtn').onclick = e => copyTextWithToast(buildPositionUrl(), e.currentTarget);
@@ -9819,6 +10089,45 @@ const OthelloApp = (() => {
     el('copyLinkBtn').onclick = e => {
       if (pvpSession) copyTextWithToast(buildRoomUrl(pvpSession.roomCode), e.currentTarget);
     };
+
+    // Global error recovery banner actions
+    if (el('errorResetBtn')) {
+      el('errorResetBtn').onclick = () => {
+        resetPrefs();
+        history.go(0);
+      };
+    }
+    if (el('errorReloadBtn')) {
+      el('errorReloadBtn').onclick = () => history.go(0);
+    }
+    if (el('errorDismissBtn')) {
+      el('errorDismissBtn').onclick = () => { if (errorBanner) errorBanner.hidden = true; };
+    }
+
+    // Unified keyboard shortcuts (? opens help, Esc closes banner / dialogs natively)
+    document.addEventListener('keydown', e => {
+      if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey) return;
+      const tag = e.target && e.target.tagName ? e.target.tagName.toUpperCase() : '';
+      const editable = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || Boolean(e.target && e.target.isContentEditable);
+      if (e.key === 'Escape' && errorBanner && !errorBanner.hidden && !document.querySelector('dialog[open]')) {
+        errorBanner.hidden = true;
+        return;
+      }
+      if (e.key === '?' && !editable && !document.querySelector('dialog[open]')) {
+        e.preventDefault();
+        helpDialog.showModal();
+      }
+    });
+
+    // Click backdrop to close dialogs cleanly (guard against drag-out)
+    for (const dlg of [helpDialog, modesDialog, ioDialog, shareDialog, qrDialog, studyDialog, pvpDialog]) {
+      let downOnBackdrop = false;
+      dlg.addEventListener('mousedown', e => { downOnBackdrop = e.target === dlg; });
+      dlg.addEventListener('click', e => {
+        if (downOnBackdrop && e.target === dlg && dlg.open) dlg.close();
+        downOnBackdrop = false;
+      });
+    }
   }
 
   function init() {

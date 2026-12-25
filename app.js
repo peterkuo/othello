@@ -6,6 +6,18 @@ const OthelloApp = (() => {
   const LANG_KEY = 'othello.language';
   const SOUND_KEY = 'othello.sound';
   const THEME_KEY = 'othello.theme';
+  const PREFS_KEY = 'othello.prefs';
+  const PREFS_SCHEMA_VERSION = 1;
+
+  const safeGet = key => {
+    try { return localStorage.getItem(key); } catch { return null; }
+  };
+  const safeSet = (key, val) => {
+    try { localStorage.setItem(key, val); } catch {}
+  };
+  const safeRemove = key => {
+    try { localStorage.removeItem(key); } catch {}
+  };
 
   const BOARD_THEMES = {
     classic: { felt: '#225e42', cell: '#246245', last: '#2e7553', grid: '#16422d', border: '#133a27', coord: '#b8d7c5', star: '#133a27' },
@@ -27,19 +39,65 @@ const OthelloApp = (() => {
   const boardSvg = el('boardSvg');
   const appToast = el('appToast');
 
-  let langChoice = matchLanguage(new URLSearchParams(location.search).get('lang'));
-  try { langChoice ||= matchLanguage(localStorage.getItem(LANG_KEY)); } catch {}
+  const errorBanner = el('errorBanner');
 
-  let soundEnabled = true;
-  try {
-    if (localStorage.getItem(SOUND_KEY) === '0') soundEnabled = false;
-  } catch {}
+  function loadPrefs() {
+    let lang = null;
+    let sound = true;
+    let theme = 'classic';
+    const raw = safeGet(PREFS_KEY);
+    if (raw) {
+      try {
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === 'object' && parsed.schemaVersion === PREFS_SCHEMA_VERSION) {
+          lang = matchLanguage(parsed.lang);
+          if (typeof parsed.sound === 'boolean') sound = parsed.sound;
+          if (typeof parsed.theme === 'string' && BOARD_THEMES[parsed.theme]) theme = parsed.theme;
+          return { lang, sound, theme };
+        }
+      } catch {}
+    }
+    lang = matchLanguage(safeGet(LANG_KEY));
+    if (safeGet(SOUND_KEY) === '0') sound = false;
+    const savedTheme = safeGet(THEME_KEY);
+    if (savedTheme && BOARD_THEMES[savedTheme]) theme = savedTheme;
+    return { lang, sound, theme };
+  }
 
-  let boardTheme = 'classic';
-  try {
-    const savedTheme = localStorage.getItem(THEME_KEY);
-    if (savedTheme && BOARD_THEMES[savedTheme]) boardTheme = savedTheme;
-  } catch {}
+  function savePrefs() {
+    safeSet(PREFS_KEY, JSON.stringify({
+      schemaVersion: PREFS_SCHEMA_VERSION,
+      lang: langChoice || null,
+      sound: soundEnabled,
+      theme: boardTheme
+    }));
+    if (langChoice) safeSet(LANG_KEY, langChoice);
+    else safeRemove(LANG_KEY);
+    safeSet(SOUND_KEY, soundEnabled ? '1' : '0');
+    safeSet(THEME_KEY, boardTheme);
+  }
+
+  function resetPrefs() {
+    safeRemove(PREFS_KEY);
+    safeRemove(LANG_KEY);
+    safeRemove(SOUND_KEY);
+    safeRemove(THEME_KEY);
+  }
+
+  function showErrorBanner(ev) {
+    if (!errorBanner) return;
+    const msg = String((ev && (ev.message || (ev.reason && ev.reason.message) || ev.reason)) || '');
+    if (msg.includes('ResizeObserver')) return;
+    errorBanner.hidden = false;
+  }
+
+  window.addEventListener('error', showErrorBanner);
+  window.addEventListener('unhandledrejection', showErrorBanner);
+
+  const savedPrefs = loadPrefs();
+  let langChoice = matchLanguage(new URLSearchParams(location.search).get('lang')) || savedPrefs.lang;
+  let soundEnabled = savedPrefs.sound;
+  let boardTheme = savedPrefs.theme;
 
   let mode = 'ai'; // 'ai' | 'local' | 'online' | 'study' | 'setup'
   let aiLevel = 4;
@@ -80,15 +138,19 @@ const OthelloApp = (() => {
   let pvpReqSeq = 0;
 
   let toastTimer = null;
+  let toastHideTimer = null;
   function showToast(text, anchorEl) {
     if (!appToast) return;
     appToast.textContent = text;
+    if (toastTimer) clearTimeout(toastTimer);
+    if (toastHideTimer) clearTimeout(toastHideTimer);
     try {
       if (appToast.matches(':popover-open')) appToast.hidePopover();
       appToast.showPopover();
     } catch {
       appToast.style.display = 'block';
     }
+    appToast.classList.add('is-visible');
     const vw = window.innerWidth;
     const vh = window.innerHeight;
     const tw = appToast.offsetWidth || 160;
@@ -108,9 +170,11 @@ const OthelloApp = (() => {
     appToast.style.left = left + 'px';
     appToast.style.top = top + 'px';
 
-    if (toastTimer) clearTimeout(toastTimer);
     toastTimer = setTimeout(() => {
-      try { appToast.hidePopover(); } catch { appToast.style.display = 'none'; }
+      appToast.classList.remove('is-visible');
+      toastHideTimer = setTimeout(() => {
+        try { appToast.hidePopover(); } catch { appToast.style.display = 'none'; }
+      }, 180);
     }, 1800);
   }
 
@@ -149,7 +213,7 @@ const OthelloApp = (() => {
 
   function applyTheme(themeKey) {
     boardTheme = BOARD_THEMES[themeKey] ? themeKey : 'classic';
-    try { localStorage.setItem(THEME_KEY, boardTheme); } catch {}
+    savePrefs();
     el('boardWrap').dataset.theme = boardTheme;
     el('helpThemeSelect').value = boardTheme;
     el('modesThemeSelect').value = boardTheme;
@@ -178,6 +242,7 @@ const OthelloApp = (() => {
     }
     el('closePvp').setAttribute('aria-label', dict.close);
     el('closeIo').setAttribute('aria-label', dict.close);
+    if (el('errorDismissBtn')) el('errorDismissBtn').setAttribute('aria-label', dict.close);
     el('levelSelect').setAttribute('aria-label', dict.level);
     el('quickShareBtn').setAttribute('aria-label', t('share'));
     el('quickShareBtn').setAttribute('title', t('share'));
@@ -1028,18 +1093,48 @@ const OthelloApp = (() => {
     qrDialog.showModal();
   }
 
+  function buildCleanShareUrl() {
+    const cur = activeBoardState();
+    const isInitial = mode !== 'setup' && mode !== 'study' && cur.moveNumber === 0;
+    if (isInitial) {
+      return location.protocol === 'file:'
+        ? 'https://peterkuo.github.io/othello/'
+        : location.origin + location.pathname;
+    }
+    return buildPositionUrl();
+  }
+
+  async function shareNativeOrCopy(anchorBtn) {
+    const url = buildCleanShareUrl();
+    if (navigator.share) {
+      try {
+        await navigator.share({ title: t('title'), url });
+        return;
+      } catch (err) {
+        if (err && err.name === 'AbortError') return;
+      }
+    }
+    await copyTextWithToast(url, anchorBtn);
+  }
+
   async function copyTextWithToast(text, anchorBtn) {
     try {
       await navigator.clipboard.writeText(text);
       showToast(t('copied'), anchorBtn);
-    } catch {
-      const ta = document.createElement('textarea');
-      ta.value = text;
-      document.body.appendChild(ta);
-      ta.select();
-      try { document.execCommand('copy'); showToast(t('copied'), anchorBtn); } catch {}
-      document.body.removeChild(ta);
-    }
+      return;
+    } catch {}
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '-9999px';
+    ta.style.left = '-9999px';
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      if (document.execCommand('copy')) showToast(t('copied'), anchorBtn);
+    } catch {}
+    document.body.removeChild(ta);
   }
 
   async function exportBoardPng(anchorBtn) {
@@ -1072,7 +1167,9 @@ const OthelloApp = (() => {
             try {
               await navigator.share({ title: t('title'), url, files: [file] });
               return;
-            } catch {}
+            } catch (err) {
+              if (err && err.name === 'AbortError') return;
+            }
           }
           const dlUrl = URL.createObjectURL(pngBlob);
           const a = document.createElement('a');
@@ -1287,10 +1384,7 @@ const OthelloApp = (() => {
   function bindEvents() {
     language.onchange = () => {
       langChoice = matchLanguage(language.value);
-      try {
-        if (langChoice) localStorage.setItem(LANG_KEY, langChoice);
-        else localStorage.removeItem(LANG_KEY);
-      } catch {}
+      savePrefs();
       if (location.protocol !== 'file:') {
         const url = new URL(location.href);
         url.searchParams.delete('lang');
@@ -1303,7 +1397,7 @@ const OthelloApp = (() => {
     el('help').onclick = () => helpDialog.showModal();
     el('soundToggle').onchange = e => {
       soundEnabled = Boolean(e.target.checked);
-      try { localStorage.setItem(SOUND_KEY, soundEnabled ? '1' : '0'); } catch {}
+      savePrefs();
       if (soundEnabled) playDiscSound(2);
     };
 
@@ -1524,6 +1618,7 @@ const OthelloApp = (() => {
     };
 
     // Share Dialog controls
+    el('shareNativeBtn').onclick = e => shareNativeOrCopy(e.currentTarget);
     el('shareBoardImgBtn').onclick = e => exportBoardPng(e.currentTarget);
     el('shareShowQrBtn').onclick = () => { shareDialog.close(); openQrPopup(buildPositionUrl()); };
     el('shareCopyLinkBtn').onclick = e => copyTextWithToast(buildPositionUrl(), e.currentTarget);
@@ -1550,6 +1645,45 @@ const OthelloApp = (() => {
     el('copyLinkBtn').onclick = e => {
       if (pvpSession) copyTextWithToast(buildRoomUrl(pvpSession.roomCode), e.currentTarget);
     };
+
+    // Global error recovery banner actions
+    if (el('errorResetBtn')) {
+      el('errorResetBtn').onclick = () => {
+        resetPrefs();
+        history.go(0);
+      };
+    }
+    if (el('errorReloadBtn')) {
+      el('errorReloadBtn').onclick = () => history.go(0);
+    }
+    if (el('errorDismissBtn')) {
+      el('errorDismissBtn').onclick = () => { if (errorBanner) errorBanner.hidden = true; };
+    }
+
+    // Unified keyboard shortcuts (? opens help, Esc closes banner / dialogs natively)
+    document.addEventListener('keydown', e => {
+      if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey) return;
+      const tag = e.target && e.target.tagName ? e.target.tagName.toUpperCase() : '';
+      const editable = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || Boolean(e.target && e.target.isContentEditable);
+      if (e.key === 'Escape' && errorBanner && !errorBanner.hidden && !document.querySelector('dialog[open]')) {
+        errorBanner.hidden = true;
+        return;
+      }
+      if (e.key === '?' && !editable && !document.querySelector('dialog[open]')) {
+        e.preventDefault();
+        helpDialog.showModal();
+      }
+    });
+
+    // Click backdrop to close dialogs cleanly (guard against drag-out)
+    for (const dlg of [helpDialog, modesDialog, ioDialog, shareDialog, qrDialog, studyDialog, pvpDialog]) {
+      let downOnBackdrop = false;
+      dlg.addEventListener('mousedown', e => { downOnBackdrop = e.target === dlg; });
+      dlg.addEventListener('click', e => {
+        if (downOnBackdrop && e.target === dlg && dlg.open) dlg.close();
+        downOnBackdrop = false;
+      });
+    }
   }
 
   function init() {
