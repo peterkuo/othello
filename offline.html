@@ -62,11 +62,9 @@ main {
   min-height: 0;
   max-width: min(100%, 34rem);
   min-width: 0;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  grid-template-rows: auto auto auto minmax(0, 1fr) auto;
+  display: flex;
+  flex-direction: column;
   gap: 5px;
-  align-content: stretch;
 }
 
 .topbar {
@@ -249,9 +247,9 @@ button:disabled { opacity: 0.42; cursor: default; }
 
 .mini-pill {
   min-width: 0;
-  min-height: 26px;
-  padding: 2px 9px;
-  font-size: 0.76rem;
+  min-height: var(--tap-min);
+  padding: 4px 12px;
+  font-size: 0.8rem;
   font-weight: 600;
   border-radius: 999px;
   background: var(--accent);
@@ -292,9 +290,9 @@ button:disabled { opacity: 0.42; cursor: default; }
 }
 .pvp-banner-actions .small-btn {
   flex: 0 0 auto;
-  min-height: 30px;
-  padding: 3px 10px;
-  font-size: 0.8rem;
+  min-height: var(--tap-min);
+  padding: 4px 12px;
+  font-size: 0.82rem;
 }
 
 .io-export-row {
@@ -347,10 +345,10 @@ button:disabled { opacity: 0.42; cursor: default; }
 .move-chip {
   flex: 0 0 auto;
   min-width: 0;
-  min-height: 26px;
-  padding: 2px 7px;
+  min-height: 34px;
+  padding: 4px 9px;
   border-radius: 7px;
-  font-size: 0.76rem;
+  font-size: 0.78rem;
   background: var(--bg);
   border: 1px solid var(--line);
   color: var(--ink);
@@ -372,6 +370,7 @@ button:disabled { opacity: 0.42; cursor: default; }
 /* Board stage & 4 Board Color Themes */
 .board-stage {
   display: flex;
+  flex: 1 1 0;
   align-items: center;
   justify-content: center;
   min-height: 0;
@@ -406,6 +405,8 @@ button:disabled { opacity: 0.42; cursor: default; }
 
 .cell-hit { cursor: pointer; }
 .cell-hit:hover .cell-bg { filter: brightness(1.1); }
+.cell-hit:focus-visible { outline: none; }
+.cell-hit:focus-visible .cell-bg { stroke: #e5b94c; stroke-width: 2.5; }
 
 .disc-group {
   transform-box: fill-box;
@@ -429,7 +430,7 @@ button:disabled { opacity: 0.42; cursor: default; }
 
 .move-slot {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   border-radius: var(--radius);
   border: 1px solid var(--line);
   background: var(--surface);
@@ -446,26 +447,27 @@ button:disabled { opacity: 0.42; cursor: default; }
 .move-slot button + button {
   border-inline-start: 1px solid var(--line);
 }
+.move-slot button[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
 
 .eval-slot {
   display: grid;
-  grid-template-columns: 1.25fr 1fr;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
   border-radius: var(--radius);
   border: 1px solid var(--line);
   background: var(--surface);
   overflow: hidden;
 }
 
-.eval-slot button {
-  border-radius: 0;
-  background: transparent;
-  min-height: var(--tap-min);
-  padding: 5px 8px;
-  min-width: 0;
-}
-.eval-slot button[aria-pressed="true"] {
-  background: var(--accent);
-  color: var(--accent-ink);
+.eval-speed-label {
+  padding: 0 12px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--muted);
+  white-space: nowrap;
 }
 
 .eval-mini-sel {
@@ -491,6 +493,11 @@ button:disabled { opacity: 0.42; cursor: default; }
   background: var(--surface);
   border: 1px solid var(--line);
   min-width: 0;
+}
+.end-slot button.is-confirm {
+  background: var(--danger);
+  color: #ffffff;
+  border-color: var(--danger);
 }
 
 .btn-icon { font-size: 1rem; line-height: 1; }
@@ -577,7 +584,7 @@ button:disabled { opacity: 0.42; cursor: default; }
   border-color: var(--accent);
 }
 .study-pills { display: flex; flex-wrap: wrap; gap: 5px; }
-.study-pills .pill-btn { flex: 0 1 auto; min-height: 30px; font-size: 0.76rem; }
+.study-pills .pill-btn { flex: 0 1 auto; min-height: 38px; padding: 4px 10px; font-size: 0.78rem; }
 .inline-status { margin: 0; font-size: 0.8rem; color: var(--accent); min-height: 1em; }
 .inline-status:empty { display: none; }
 
@@ -802,6 +809,7 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere; }
     align-items: center;
   }
   main {
+    display: grid;
     width: 100%;
     height: 100%;
     max-width: min(100%, calc((100dvh - env(safe-area-inset-top, 0px) - var(--top-gap) - 16px) + 21rem));
@@ -937,6 +945,7 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere; }
           <span id="statusText">Black's turn</span>
         </div>
         <div class="status-right">
+          <button id="shareResultBtn" type="button" class="mini-pill" hidden data-text="shareResult">Share result</button>
           <button id="resumeAiBtn" type="button" class="mini-pill" hidden data-text="resumeAiFromHere">▶ Let AI move</button>
           <button id="backToStudyBtn" type="button" class="mini-pill" hidden data-text="backToStudy">↩ Back to study</button>
           <span id="assistBadge" class="pvp-badge" hidden></span>
@@ -974,12 +983,13 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere; }
           <span class="btn-icon" aria-hidden="true">⇅</span>
           <span class="btn-label" data-text="swapSide">Swap</span>
         </button>
-      </div>
-      <div id="evalSlot" class="eval-slot">
         <button id="evalBtn" type="button" aria-pressed="false">
           <span class="btn-icon" aria-hidden="true">◎</span>
           <span class="btn-label" data-text="evaluate">Evaluate</span>
         </button>
+      </div>
+      <div id="evalSlot" class="eval-slot" hidden>
+        <span class="eval-speed-label" data-text="evaluate">Evaluate</span>
         <select id="evalSpeedSelect" class="eval-mini-sel" aria-label="Evaluation strength">
           <option value="fast" data-text="evalFast">Fast</option>
           <option value="deep" data-text="evalDeep" selected>Deep</option>
@@ -1067,7 +1077,7 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere; }
     <div class="menu-stack">
       <button id="soloAiBtn" type="button" class="menu-item">
         <strong data-text="soloAiMode">Single-player vs AI</strong>
-        <span data-text="soloAiDesc">Play against the 6-level Bitboard AI with exact endgame solver</span>
+        <span data-text="soloAiDesc">6 AI levels with exact 14-empty endgame solver</span>
       </button>
       <button id="local2pBtn" type="button" class="menu-item">
         <strong data-text="local2pMode">Local two-player</strong>
@@ -1097,15 +1107,6 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere; }
             <option value="both" data-text="assistBoth">Both sides</option>
             <option value="black" data-text="assistBlack">Black only</option>
             <option value="white" data-text="assistWhite">White only</option>
-          </select>
-        </div>
-        <div class="pref-row">
-          <span data-text="boardThemeLabel">Board theme</span>
-          <select id="modesThemeSelect" aria-label="Board theme">
-            <option value="classic" data-text="themeClassic">Classic Green</option>
-            <option value="wood" data-text="themeWood">Warm Wood</option>
-            <option value="slate" data-text="themeSlate">Soft Warm Gray</option>
-            <option value="dark" data-text="themeDark">Night Dark</option>
           </select>
         </div>
       </div>
@@ -1317,7 +1318,7 @@ SOFTWARE.</pre></details>
   </div>
   <div id="appToast" class="app-toast" popover="manual" role="status" aria-live="polite"></div>
 <script>
-const RELEASE = 'v002';
+const RELEASE = 'v003';
 </script>
 <script>
 'use strict';
@@ -1414,7 +1415,7 @@ const messages = {
     "evalDeep": "Deep",
     "evalUltra": "Max",
     "soloAiMode": "Single-player vs AI",
-    "soloAiDesc": "Play against the 6-level Bitboard AI with exact endgame solver",
+    "soloAiDesc": "6 AI levels with exact 14-empty endgame solver",
     "local2pMode": "Local two-player",
     "local2pDesc": "Pass-and-play on the same device",
     "onlineP2pMode": "Online P2P match",
@@ -1510,7 +1511,10 @@ const messages = {
     "shareNativeDesc": "Open system share sheet or copy a clean link",
     "errorRecoveryMsg": "Something went wrong. You can reset settings or reload.",
     "errorResetPrefs": "Reset settings",
-    "errorReload": "Reload"
+    "errorReload": "Reload",
+    "confirmNewGame": "Confirm?",
+    "confirmNewGameHint": "Tap again to start a new game",
+    "shareResult": "Share result"
   },
   "zh-TW": {
     "name": "繁體中文",
@@ -1603,7 +1607,7 @@ const messages = {
     "evalDeep": "深度",
     "evalUltra": "極限",
     "soloAiMode": "單人對電腦",
-    "soloAiDesc": "對戰 6 級位元棋盤 AI，內建殘局 14 空位精確算透",
+    "soloAiDesc": "6 段棋力挑戰，終局 14 空內精確算勝敗",
     "local2pMode": "同機雙人",
     "local2pDesc": "在同一台裝置上輪流對弈",
     "onlineP2pMode": "連線雙人 P2P",
@@ -1699,7 +1703,10 @@ const messages = {
     "shareNativeDesc": "開啟系統分享或複製乾淨網址",
     "errorRecoveryMsg": "發生未預期的錯誤，可重設設定或重新載入。",
     "errorResetPrefs": "重設設定",
-    "errorReload": "重新載入"
+    "errorReload": "重新載入",
+    "confirmNewGame": "確定重開？",
+    "confirmNewGameHint": "再點一次開始新局",
+    "shareResult": "分享戰績"
   },
   "zh-CN": {
     "name": "简体中文",
@@ -1792,7 +1799,7 @@ const messages = {
     "evalDeep": "深度",
     "evalUltra": "极限",
     "soloAiMode": "单人对电脑",
-    "soloAiDesc": "对战 6 级位棋盘 AI，内置残局 14 空位精确算透",
+    "soloAiDesc": "6 段棋力挑战，终局 14 空内精确算胜负",
     "local2pMode": "同机双人",
     "local2pDesc": "在同一台设备上轮流对弈",
     "onlineP2pMode": "连线双人 P2P",
@@ -1888,7 +1895,10 @@ const messages = {
     "shareNativeDesc": "打开系统分享或复制干净网址",
     "errorRecoveryMsg": "发生未预期的错误，可重置设置或重新加载。",
     "errorResetPrefs": "重置设置",
-    "errorReload": "重新加载"
+    "errorReload": "重新加载",
+    "confirmNewGame": "确定重开？",
+    "confirmNewGameHint": "再点一次开始新局",
+    "shareResult": "分享战绩"
   },
   "ja": {
     "name": "日本語",
@@ -1981,7 +1991,7 @@ const messages = {
     "evalDeep": "深読み",
     "evalUltra": "最大",
     "soloAiMode": "Single-player vs AI",
-    "soloAiDesc": "Play against the 6-level Bitboard AI with exact endgame solver",
+    "soloAiDesc": "6段階のAIと終盤14マス完全読み切り",
     "local2pMode": "Local two-player",
     "local2pDesc": "Pass-and-play on the same device",
     "onlineP2pMode": "Online P2P match",
@@ -2077,7 +2087,10 @@ const messages = {
     "shareNativeDesc": "共有メニューを開くか、URLをコピー",
     "errorRecoveryMsg": "問題が発生しました。設定を初期化するか再読み込みできます。",
     "errorResetPrefs": "設定をリセット",
-    "errorReload": "再読み込み"
+    "errorReload": "再読み込み",
+    "confirmNewGame": "やり直す？",
+    "confirmNewGameHint": "もう一度タップして新規対局",
+    "shareResult": "結果を共有"
   },
   "ko": {
     "name": "한국어",
@@ -2170,7 +2183,7 @@ const messages = {
     "evalDeep": "깊음",
     "evalUltra": "최대",
     "soloAiMode": "Single-player vs AI",
-    "soloAiDesc": "Play against the 6-level Bitboard AI with exact endgame solver",
+    "soloAiDesc": "6단계 AI와 종반 14수 완전 탐색",
     "local2pMode": "Local two-player",
     "local2pDesc": "Pass-and-play on the same device",
     "onlineP2pMode": "Online P2P match",
@@ -2266,7 +2279,10 @@ const messages = {
     "shareNativeDesc": "시스템 공유를 열거나 깔끔한 링크를 복사",
     "errorRecoveryMsg": "문제가 발생했습니다. 설정을 초기화하거나 새로고침하세요.",
     "errorResetPrefs": "설정 초기화",
-    "errorReload": "새로고침"
+    "errorReload": "새로고침",
+    "confirmNewGame": "다시 시작?",
+    "confirmNewGameHint": "한 번 더 눌러 새 게임 시작",
+    "shareResult": "결과 공유"
   },
   "es": {
     "name": "Español",
@@ -2359,7 +2375,7 @@ const messages = {
     "evalDeep": "Deep",
     "evalUltra": "Max",
     "soloAiMode": "Single-player vs AI",
-    "soloAiDesc": "Play against the 6-level Bitboard AI with exact endgame solver",
+    "soloAiDesc": "6 niveles de IA con resolución exacta en los últimos 14 huecos",
     "local2pMode": "Local two-player",
     "local2pDesc": "Pass-and-play on the same device",
     "onlineP2pMode": "Online P2P match",
@@ -2455,7 +2471,10 @@ const messages = {
     "shareNativeDesc": "Abre el menú compartir o copia un enlace limpio",
     "errorRecoveryMsg": "Algo salió mal. Puedes restablecer ajustes o recargar.",
     "errorResetPrefs": "Restablecer",
-    "errorReload": "Recargar"
+    "errorReload": "Recargar",
+    "confirmNewGame": "¿Confirmar?",
+    "confirmNewGameHint": "Toca de nuevo para empezar otra partida",
+    "shareResult": "Compartir resultado"
   },
   "pt": {
     "name": "Português",
@@ -2548,7 +2567,7 @@ const messages = {
     "evalDeep": "Deep",
     "evalUltra": "Max",
     "soloAiMode": "Single-player vs AI",
-    "soloAiDesc": "Play against the 6-level Bitboard AI with exact endgame solver",
+    "soloAiDesc": "6 níveis de IA com cálculo exato nas últimas 14 casas",
     "local2pMode": "Local two-player",
     "local2pDesc": "Pass-and-play on the same device",
     "onlineP2pMode": "Online P2P match",
@@ -2644,7 +2663,10 @@ const messages = {
     "shareNativeDesc": "Abrir compartilhamento ou copiar um link limpo",
     "errorRecoveryMsg": "Algo deu errado. Você pode redefinir ajustes ou recarregar.",
     "errorResetPrefs": "Redefinir",
-    "errorReload": "Recarregar"
+    "errorReload": "Recarregar",
+    "confirmNewGame": "Confirmar?",
+    "confirmNewGameHint": "Toque novamente para novo jogo",
+    "shareResult": "Compartilhar resultado"
   },
   "fr": {
     "name": "Français",
@@ -2737,7 +2759,7 @@ const messages = {
     "evalDeep": "Deep",
     "evalUltra": "Max",
     "soloAiMode": "Single-player vs AI",
-    "soloAiDesc": "Play against the 6-level Bitboard AI with exact endgame solver",
+    "soloAiDesc": "6 niveaux d’IA avec résolution exacte sur les 14 dernières cases",
     "local2pMode": "Local two-player",
     "local2pDesc": "Pass-and-play on the same device",
     "onlineP2pMode": "Online P2P match",
@@ -2833,7 +2855,10 @@ const messages = {
     "shareNativeDesc": "Ouvrir le partage système ou copier un lien propre",
     "errorRecoveryMsg": "Une erreur est survenue. Réinitialisez les réglages ou rechargez.",
     "errorResetPrefs": "Réinitialiser",
-    "errorReload": "Recharger"
+    "errorReload": "Recharger",
+    "confirmNewGame": "Confirmer ?",
+    "confirmNewGameHint": "Appuyez encore pour recommencer",
+    "shareResult": "Partager le résultat"
   },
   "de": {
     "name": "Deutsch",
@@ -2926,7 +2951,7 @@ const messages = {
     "evalDeep": "Deep",
     "evalUltra": "Max",
     "soloAiMode": "Single-player vs AI",
-    "soloAiDesc": "Play against the 6-level Bitboard AI with exact endgame solver",
+    "soloAiDesc": "6 KI-Stufen mit exakter Endspiel-Lösung ab 14 freien Feldern",
     "local2pMode": "Local two-player",
     "local2pDesc": "Pass-and-play on the same device",
     "onlineP2pMode": "Online P2P match",
@@ -3022,7 +3047,10 @@ const messages = {
     "shareNativeDesc": "Systemteilen öffnen oder sauberen Link kopieren",
     "errorRecoveryMsg": "Etwas ist schiefgelaufen. Einstellungen zurücksetzen oder neu laden.",
     "errorResetPrefs": "Zurücksetzen",
-    "errorReload": "Neu laden"
+    "errorReload": "Neu laden",
+    "confirmNewGame": "Bestätigen?",
+    "confirmNewGameHint": "Erneut tippen für neues Spiel",
+    "shareResult": "Ergebnis teilen"
   },
   "it": {
     "name": "Italiano",
@@ -3115,7 +3143,7 @@ const messages = {
     "evalDeep": "Deep",
     "evalUltra": "Max",
     "soloAiMode": "Single-player vs AI",
-    "soloAiDesc": "Play against the 6-level Bitboard AI with exact endgame solver",
+    "soloAiDesc": "6 livelli IA con risoluzione esatta sulle ultime 14 caselle",
     "local2pMode": "Local two-player",
     "local2pDesc": "Pass-and-play on the same device",
     "onlineP2pMode": "Online P2P match",
@@ -3211,7 +3239,10 @@ const messages = {
     "shareNativeDesc": "Apri la condivisione o copia un link pulito",
     "errorRecoveryMsg": "Qualcosa è andato storto. Reimposta o ricarica la pagina.",
     "errorResetPrefs": "Reimposta",
-    "errorReload": "Ricarica"
+    "errorReload": "Ricarica",
+    "confirmNewGame": "Conferma?",
+    "confirmNewGameHint": "Tocca di nuovo per nuova partita",
+    "shareResult": "Condividi risultato"
   },
   "ru": {
     "name": "Русский",
@@ -3304,7 +3335,7 @@ const messages = {
     "evalDeep": "Deep",
     "evalUltra": "Max",
     "soloAiMode": "Single-player vs AI",
-    "soloAiDesc": "Play against the 6-level Bitboard AI with exact endgame solver",
+    "soloAiDesc": "6 уровней ИИ с точным расчётом эндшпиля до 14 пустых клеток",
     "local2pMode": "Local two-player",
     "local2pDesc": "Pass-and-play on the same device",
     "onlineP2pMode": "Online P2P match",
@@ -3400,7 +3431,10 @@ const messages = {
     "shareNativeDesc": "Открыть меню обмена или скопировать чистую ссылку",
     "errorRecoveryMsg": "Произошла ошибка. Сбросьте настройки или перезагрузите страницу.",
     "errorResetPrefs": "Сбросить",
-    "errorReload": "Перезагрузить"
+    "errorReload": "Перезагрузить",
+    "confirmNewGame": "Точно?",
+    "confirmNewGameHint": "Нажмите ещё раз для новой партии",
+    "shareResult": "Поделиться итогом"
   },
   "tr": {
     "name": "Türkçe",
@@ -3493,7 +3527,7 @@ const messages = {
     "evalDeep": "Deep",
     "evalUltra": "Max",
     "soloAiMode": "Single-player vs AI",
-    "soloAiDesc": "Play against the 6-level Bitboard AI with exact endgame solver",
+    "soloAiDesc": "Son 14 karede kesin hesap yapan 6 seviyeli yapay zeka",
     "local2pMode": "Local two-player",
     "local2pDesc": "Pass-and-play on the same device",
     "onlineP2pMode": "Online P2P match",
@@ -3589,7 +3623,10 @@ const messages = {
     "shareNativeDesc": "Sistem paylaşımını aç veya temiz bağlantıyı kopyala",
     "errorRecoveryMsg": "Bir sorun oluştu. Ayarları sıfırlayabilir veya yenileyebilirsiniz.",
     "errorResetPrefs": "Ayarları sıfırla",
-    "errorReload": "Yenile"
+    "errorReload": "Yenile",
+    "confirmNewGame": "Onayla?",
+    "confirmNewGameHint": "Yeni oyun için tekrar dokunun",
+    "shareResult": "Sonucu paylaş"
   },
   "ar": {
     "name": "العربية",
@@ -3682,7 +3719,7 @@ const messages = {
     "evalDeep": "Deep",
     "evalUltra": "Max",
     "soloAiMode": "Single-player vs AI",
-    "soloAiDesc": "Play against the 6-level Bitboard AI with exact endgame solver",
+    "soloAiDesc": "6 مستويات ذكاء اصطناعي مع حل نهائي دقيق لآخر 14 خانة",
     "local2pMode": "Local two-player",
     "local2pDesc": "Pass-and-play on the same device",
     "onlineP2pMode": "Online P2P match",
@@ -3778,7 +3815,10 @@ const messages = {
     "shareNativeDesc": "افتح قائمة المشاركة أو انسخ رابطًا نظيفًا",
     "errorRecoveryMsg": "حدث خطأ غير متوقع. يمكنك إعادة ضبط الإعدادات أو إعادة التحميل.",
     "errorResetPrefs": "إعادة الضبط",
-    "errorReload": "إعادة التحميل"
+    "errorReload": "إعادة التحميل",
+    "confirmNewGame": "تأكيد؟",
+    "confirmNewGameHint": "اضغط مرة أخرى لبدء لعبة جديدة",
+    "shareResult": "مشاركة النتيجة"
   },
   "hi": {
     "name": "हिन्दी",
@@ -3871,7 +3911,7 @@ const messages = {
     "evalDeep": "Deep",
     "evalUltra": "Max",
     "soloAiMode": "Single-player vs AI",
-    "soloAiDesc": "Play against the 6-level Bitboard AI with exact endgame solver",
+    "soloAiDesc": "अंतिम 14 खानों के सटीक हल के साथ 6 AI स्तर",
     "local2pMode": "Local two-player",
     "local2pDesc": "Pass-and-play on the same device",
     "onlineP2pMode": "Online P2P match",
@@ -3967,7 +4007,10 @@ const messages = {
     "shareNativeDesc": "सिस्टम शेयर खोलें या साफ़ लिंक कॉपी करें",
     "errorRecoveryMsg": "कुछ गड़बड़ हो गई। आप सेटिंग रीसेट या रीलोड कर सकते हैं।",
     "errorResetPrefs": "सेटिंग रीसेट करें",
-    "errorReload": "रीलोड करें"
+    "errorReload": "रीलोड करें",
+    "confirmNewGame": "पक्का?",
+    "confirmNewGameHint": "नया खेल शुरू करने के लिए फिर टैप करें",
+    "shareResult": "परिणाम साझा करें"
   },
   "bn": {
     "name": "বাংলা",
@@ -4060,7 +4103,7 @@ const messages = {
     "evalDeep": "Deep",
     "evalUltra": "Max",
     "soloAiMode": "Single-player vs AI",
-    "soloAiDesc": "Play against the 6-level Bitboard AI with exact endgame solver",
+    "soloAiDesc": "শেষ ১৪ ঘরের নিখুঁত সমাধানসহ ৬ স্তরের AI",
     "local2pMode": "Local two-player",
     "local2pDesc": "Pass-and-play on the same device",
     "onlineP2pMode": "Online P2P match",
@@ -4156,7 +4199,10 @@ const messages = {
     "shareNativeDesc": "সিস্টেম শেয়ার খুলুন বা পরিচ্ছন্ন লিঙ্ক কপি করুন",
     "errorRecoveryMsg": "কিছু ভুল হয়েছে। সেটিংস রিসেট বা রিলোড করতে পারেন।",
     "errorResetPrefs": "সেটিংস রিসেট",
-    "errorReload": "রিলোড"
+    "errorReload": "রিলোড",
+    "confirmNewGame": "নিশ্চিত?",
+    "confirmNewGameHint": "নতুন খেলা শুরু করতে আবার ট্যাপ করুন",
+    "shareResult": "ফলাফল শেয়ার করুন"
   },
   "id": {
     "name": "Bahasa Indonesia",
@@ -4249,7 +4295,7 @@ const messages = {
     "evalDeep": "Deep",
     "evalUltra": "Max",
     "soloAiMode": "Single-player vs AI",
-    "soloAiDesc": "Play against the 6-level Bitboard AI with exact endgame solver",
+    "soloAiDesc": "6 level AI dengan penyelesaian akhir tepat hingga 14 kotak kosong",
     "local2pMode": "Local two-player",
     "local2pDesc": "Pass-and-play on the same device",
     "onlineP2pMode": "Online P2P match",
@@ -4345,7 +4391,10 @@ const messages = {
     "shareNativeDesc": "Buka menu berbagi atau salin tautan bersih",
     "errorRecoveryMsg": "Terjadi kesalahan. Anda dapat mereset pengaturan atau memuat ulang.",
     "errorResetPrefs": "Reset pengaturan",
-    "errorReload": "Muat ulang"
+    "errorReload": "Muat ulang",
+    "confirmNewGame": "Yakin?",
+    "confirmNewGameHint": "Ketuk lagi untuk mulai permainan baru",
+    "shareResult": "Bagikan hasil"
   },
   "vi": {
     "name": "Tiếng Việt",
@@ -4438,7 +4487,7 @@ const messages = {
     "evalDeep": "Deep",
     "evalUltra": "Max",
     "soloAiMode": "Single-player vs AI",
-    "soloAiDesc": "Play against the 6-level Bitboard AI with exact endgame solver",
+    "soloAiDesc": "6 cấp độ AI với tính toán tàn cuộc chính xác trong 14 ô trống",
     "local2pMode": "Local two-player",
     "local2pDesc": "Pass-and-play on the same device",
     "onlineP2pMode": "Online P2P match",
@@ -4534,7 +4583,10 @@ const messages = {
     "shareNativeDesc": "Mở chia sẻ hệ thống hoặc sao chép liên kết gọn",
     "errorRecoveryMsg": "Đã xảy ra lỗi. Bạn có thể đặt lại cài đặt hoặc tải lại.",
     "errorResetPrefs": "Đặt lại",
-    "errorReload": "Tải lại"
+    "errorReload": "Tải lại",
+    "confirmNewGame": "Xác nhận?",
+    "confirmNewGameHint": "Chạm lại để bắt đầu ván mới",
+    "shareResult": "Chia sẻ kết quả"
   },
   "th": {
     "name": "ไทย",
@@ -4627,7 +4679,7 @@ const messages = {
     "evalDeep": "Deep",
     "evalUltra": "Max",
     "soloAiMode": "Single-player vs AI",
-    "soloAiDesc": "Play against the 6-level Bitboard AI with exact endgame solver",
+    "soloAiDesc": "AI 6 ระดับ พร้อมคำนวณท้ายเกมแม่นยำใน 14 ช่องสุดท้าย",
     "local2pMode": "Local two-player",
     "local2pDesc": "Pass-and-play on the same device",
     "onlineP2pMode": "Online P2P match",
@@ -4723,7 +4775,10 @@ const messages = {
     "shareNativeDesc": "เปิดเมนูแชร์ของระบบหรือคัดลอกลิงก์สะอาด",
     "errorRecoveryMsg": "เกิดข้อผิดพลาด คุณสามารถรีเซ็ตการตั้งค่าหรือโหลดใหม่ได้",
     "errorResetPrefs": "รีเซ็ตการตั้งค่า",
-    "errorReload": "โหลดใหม่"
+    "errorReload": "โหลดใหม่",
+    "confirmNewGame": "ยืนยัน?",
+    "confirmNewGameHint": "แตะอีกครั้งเพื่อเริ่มเกมใหม่",
+    "shareResult": "แชร์ผลลัพธ์"
   }
 };
 
@@ -8551,6 +8606,8 @@ const OthelloApp = (() => {
   let aiThinking = false;
   let aiTimer = null;
   let reviewPaused = false;
+  let newGameConfirmPending = false;
+  let newGameConfirmTimer = null;
   let evalCache = [];
   let state = OthelloEngine.createInitialState();
   let lastFlipSet = new Set();
@@ -8655,12 +8712,22 @@ const OthelloApp = (() => {
     return dict[key] || messages.en[key] || key;
   }
 
+  function clearNewGameConfirm() {
+    if (newGameConfirmTimer) { clearTimeout(newGameConfirmTimer); newGameConfirmTimer = null; }
+    newGameConfirmPending = false;
+    const btn = el('newGameBtn');
+    if (btn) {
+      btn.classList.remove('is-confirm');
+      const lbl = btn.querySelector('.btn-label');
+      if (lbl) lbl.textContent = t('newGameShort');
+    }
+  }
+
   function applyTheme(themeKey) {
     boardTheme = BOARD_THEMES[themeKey] ? themeKey : 'classic';
     savePrefs();
     el('boardWrap').dataset.theme = boardTheme;
     el('helpThemeSelect').value = boardTheme;
-    el('modesThemeSelect').value = boardTheme;
     renderBoard();
   }
 
@@ -8699,6 +8766,10 @@ const OthelloApp = (() => {
     for (const node of document.querySelectorAll('[data-text]')) {
       const k = node.dataset.text;
       if (dict[k]) node.textContent = dict[k];
+    }
+    if (newGameConfirmPending) {
+      const lbl = el('newGameBtn') && el('newGameBtn').querySelector('.btn-label');
+      if (lbl) lbl.textContent = t('confirmNewGame');
     }
     updateModeUI();
     updateStatusUI();
@@ -8854,6 +8925,9 @@ const OthelloApp = (() => {
         const g = svgEl('g', {
           class: clickable ? 'cell-hit' : '',
           role: 'gridcell',
+          'data-r': r,
+          'data-c': c,
+          tabindex: clickable ? '0' : '-1',
           'aria-label': OthelloEngine.coordToAlg(r, c)
         });
 
@@ -8929,6 +9003,24 @@ const OthelloApp = (() => {
         if (clickable) {
           g.addEventListener('click', () => onCellClick(r, c));
         }
+        g.addEventListener('keydown', ev => {
+          let nr = r;
+          let nc = c;
+          if (ev.key === 'ArrowUp') nr = Math.max(0, r - 1);
+          else if (ev.key === 'ArrowDown') nr = Math.min(7, r + 1);
+          else if (ev.key === 'ArrowLeft') nc = Math.max(0, c - 1);
+          else if (ev.key === 'ArrowRight') nc = Math.min(7, c + 1);
+          else if ((ev.key === 'Enter' || ev.key === ' ') && clickable) {
+            ev.preventDefault();
+            onCellClick(r, c);
+            return;
+          } else {
+            return;
+          }
+          ev.preventDefault();
+          const target = boardSvg.querySelector(`g[data-r="${nr}"][data-c="${nc}"]`);
+          if (target) target.focus();
+        });
         boardSvg.appendChild(g);
       }
     }
@@ -8964,7 +9056,7 @@ const OthelloApp = (() => {
     el('playBar').hidden = mode === 'study' || mode === 'setup';
     el('setupBar').hidden = mode !== 'setup';
     el('studyBar').hidden = mode !== 'study';
-    el('moveLog').hidden = mode === 'study' || mode === 'setup';
+    if (mode === 'study' || mode === 'setup') el('moveLog').hidden = true;
   }
 
   function updateStatusUI() {
@@ -8992,17 +9084,20 @@ const OthelloApp = (() => {
     el('statusText').textContent = text;
 
     const showResume = mode === 'ai' && !state.over && !aiThinking && reviewPaused && state.turn !== humanSide;
+    el('shareResultBtn').hidden = !(cur.over && mode !== 'setup');
     el('resumeAiBtn').hidden = !showResume;
     el('backToStudyBtn').hidden = !(mode === 'ai' && studyReturnBackup);
 
     const allowUndo = (mode === 'ai' || mode === 'local') && !aiThinking && state.history.length > 0;
     const allowRedo = (mode === 'ai' || mode === 'local') && !aiThinking && state.redoStack.length > 0;
     const allowEval = canUseEval();
+    const evalActive = showEval && allowEval;
     el('undoBtn').disabled = !allowUndo;
     el('redoBtn').disabled = !allowRedo;
     el('swapBtn').disabled = mode !== 'ai' || aiThinking;
     el('evalBtn').disabled = !allowEval;
-    el('evalBtn').setAttribute('aria-pressed', String(showEval && allowEval));
+    el('evalBtn').setAttribute('aria-pressed', String(evalActive));
+    el('evalSlot').hidden = !evalActive;
     el('evalSpeedSelect').disabled = !allowEval;
     el('soundToggle').checked = soundEnabled;
 
@@ -9019,7 +9114,10 @@ const OthelloApp = (() => {
   // Interactive scrollable move log
   function renderMoveLog() {
     const box = el('moveLog');
-    if (mode === 'study' || mode === 'setup') return;
+    if (mode === 'study' || mode === 'setup') {
+      box.hidden = true;
+      return;
+    }
     while (box.firstChild) box.removeChild(box.firstChild);
 
     // Build timeline of snapshots: history[0..h-1], current state, redoStack[r-1..0]
@@ -9030,12 +9128,10 @@ const OthelloApp = (() => {
     for (let i = state.redoStack.length - 1; i >= 0; i--) timeline.push(state.redoStack[i]);
 
     if (timeline.length <= 1) {
-      const span = document.createElement('span');
-      span.className = 'move-log-empty';
-      span.textContent = t('moveLogEmpty');
-      box.appendChild(span);
+      box.hidden = true;
       return;
     }
+    box.hidden = false;
 
     const startChip = document.createElement('button');
     startChip.type = 'button';
@@ -9068,6 +9164,7 @@ const OthelloApp = (() => {
 
   function jumpToPly(targetIdx) {
     if (mode === 'online' || aiThinking) return;
+    clearNewGameConfirm();
     clearAiTimer();
     let curIdx = state.history.length;
     while (curIdx > targetIdx) {
@@ -9183,6 +9280,7 @@ const OthelloApp = (() => {
     // Playing a move from a reviewed past ply branches cleanly & resumes normal play
     const res = OthelloEngine.applyMove(state, r, c);
     if (!res.ok) return;
+    clearNewGameConfirm();
     reviewPaused = false;
     state = res.state;
     lastFlipSet = new Set(res.move.flips);
@@ -9192,6 +9290,7 @@ const OthelloApp = (() => {
   }
 
   function startNewGame() {
+    clearNewGameConfirm();
     clearAiTimer();
     stopStudyAuto();
     reviewPaused = false;
@@ -9219,6 +9318,7 @@ const OthelloApp = (() => {
   }
 
   function switchMode(nextMode) {
+    clearNewGameConfirm();
     clearAiTimer();
     stopStudyAuto();
     reviewPaused = false;
@@ -9428,13 +9528,13 @@ const OthelloApp = (() => {
       history: [],
       redoStack: []
     };
-    mode = 'ai';
-    humanSide = turn;
+    mode = setupPrevMode === 'local' ? 'local' : 'ai';
+    if (mode === 'ai') humanSide = turn;
     reviewPaused = false;
     studyReturnBackup = null;
     lastFlipSet = new Set();
     renderAll();
-    maybeScheduleAI();
+    if (mode === 'ai') maybeScheduleAI();
   }
 
   // =========================================================================
@@ -9593,7 +9693,7 @@ const OthelloApp = (() => {
       try {
         const canvas = document.createElement('canvas');
         canvas.width = 640;
-        canvas.height = 700;
+        canvas.height = 732;
         const ctx = canvas.getContext('2d');
         ctx.fillStyle = '#f4f1e8';
         ctx.fillRect(0, 0, canvas.width, canvas.height);
@@ -9601,7 +9701,26 @@ const OthelloApp = (() => {
         ctx.fillStyle = '#2c2a26';
         ctx.font = 'bold 24px system-ui, sans-serif';
         ctx.textAlign = 'center';
-        ctx.fillText(`${t('title')}  ● ${cur.counts.black} : ○ ${cur.counts.white}`, 320, 668);
+        ctx.fillText(`${t('title')}  ● ${cur.counts.black} : ○ ${cur.counts.white}`, 320, 662);
+
+        let sub = '';
+        if (mode === 'ai') {
+          const lvlText = t('lv' + aiLevel);
+          if (cur.over) {
+            const diff = Math.abs(cur.counts.black - cur.counts.white);
+            const resTag = cur.winner === 0 ? t('draw') : `${cur.counts.black > cur.counts.white ? '●' : '○'} +${diff}`;
+            sub = `${lvlText} · ${resTag}`;
+          } else {
+            sub = lvlText;
+          }
+        } else if (mode === 'study' && studyGame) {
+          sub = OthelloClassics.getTitle(studyGame, currentLang());
+        } else {
+          sub = el('modeBadge').textContent || '';
+        }
+        ctx.fillStyle = '#5f584e';
+        ctx.font = '600 16px system-ui, sans-serif';
+        ctx.fillText(`${sub ? sub + ' · ' : ''}peterkuo.github.io/othello`, 320, 698);
 
         canvas.toBlob(async pngBlob => {
           URL.revokeObjectURL(blobUrl);
@@ -9846,7 +9965,6 @@ const OthelloApp = (() => {
     };
 
     el('helpThemeSelect').onchange = e => applyTheme(e.target.value);
-    el('modesThemeSelect').onchange = e => applyTheme(e.target.value);
 
     el('levelSelect').onchange = e => {
       aiLevel = Number(e.target.value) || 4;
@@ -9859,6 +9977,10 @@ const OthelloApp = (() => {
     };
 
     el('quickShareBtn').onclick = () => {
+      el('shareOnlineSection').hidden = !(mode === 'online' && pvpSession);
+      shareDialog.showModal();
+    };
+    el('shareResultBtn').onclick = () => {
       el('shareOnlineSection').hidden = !(mode === 'online' && pvpSession);
       shareDialog.showModal();
     };
@@ -9927,26 +10049,42 @@ const OthelloApp = (() => {
     // Joined Action Bar
     el('undoBtn').onclick = () => {
       if ((mode !== 'ai' && mode !== 'local') || aiThinking) return;
-      const res = OthelloEngine.undo(state);
-      if (!res.ok) return;
-      state = res.state;
-      reviewPaused = true;
+      clearNewGameConfirm();
+      clearAiTimer();
+      if (mode === 'ai' && !reviewPaused) {
+        const first = OthelloEngine.undo(state);
+        if (!first.ok) return;
+        state = first.state;
+        while (state.turn !== humanSide && state.history.length > 0) {
+          const prev = OthelloEngine.undo(state);
+          if (!prev.ok) break;
+          state = prev.state;
+        }
+        reviewPaused = state.turn !== humanSide;
+      } else {
+        const res = OthelloEngine.undo(state);
+        if (!res.ok) return;
+        state = res.state;
+        reviewPaused = mode === 'ai';
+      }
       lastFlipSet = new Set();
       renderAll();
     };
 
     el('redoBtn').onclick = () => {
       if ((mode !== 'ai' && mode !== 'local') || aiThinking) return;
+      clearNewGameConfirm();
       const res = OthelloEngine.redo(state);
       if (!res.ok) return;
       state = res.state;
-      reviewPaused = true;
+      reviewPaused = mode === 'ai';
       lastFlipSet = new Set(state.lastMove ? state.lastMove.flips : []);
       renderAll();
     };
 
     el('swapBtn').onclick = () => {
       if (mode !== 'ai' || aiThinking) return;
+      clearNewGameConfirm();
       humanSide = OthelloEngine.opponent(humanSide);
       reviewPaused = false;
       renderAll();
@@ -9959,7 +10097,22 @@ const OthelloApp = (() => {
       renderAll();
     };
 
-    el('newGameBtn').onclick = () => startNewGame();
+    el('newGameBtn').onclick = () => {
+      const needsConfirm = (mode === 'ai' || mode === 'local' || (mode === 'online' && pvpSession && pvpSession.isOpen()))
+        && state.moveNumber >= 2 && !state.over;
+      if (needsConfirm && !newGameConfirmPending) {
+        newGameConfirmPending = true;
+        const btn = el('newGameBtn');
+        btn.classList.add('is-confirm');
+        const lbl = btn.querySelector('.btn-label');
+        if (lbl) lbl.textContent = t('confirmNewGame');
+        showToast(t('confirmNewGameHint'), btn);
+        newGameConfirmTimer = setTimeout(() => clearNewGameConfirm(), 2800);
+        return;
+      }
+      clearNewGameConfirm();
+      startNewGame();
+    };
 
     el('resumeAiBtn').onclick = () => {
       reviewPaused = false;
@@ -10033,8 +10186,7 @@ const OthelloApp = (() => {
       state = OthelloEngine.cloneState(cur);
       state.history = [];
       state.redoStack = [];
-      aiLevel = 6;
-      el('levelSelect').value = '6';
+      el('levelSelect').value = String(aiLevel);
       humanSide = state.turn;
       reviewPaused = false;
       mode = 'ai';
@@ -10081,6 +10233,12 @@ const OthelloApp = (() => {
       const code = OthelloP2P.sanitizeRoomCode(el('roomInput').value);
       if (code.length >= 4) startOnlineSession('guest', code);
     };
+    el('roomInput').addEventListener('keydown', e => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        el('joinRoomBtn').click();
+      }
+    });
     el('leaveRoomBtn').onclick = () => {
       leaveOnlineRoom();
       if (pvpDialog.open) pvpDialog.close();

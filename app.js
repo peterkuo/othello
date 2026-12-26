@@ -107,6 +107,8 @@ const OthelloApp = (() => {
   let aiThinking = false;
   let aiTimer = null;
   let reviewPaused = false;
+  let newGameConfirmPending = false;
+  let newGameConfirmTimer = null;
   let evalCache = [];
   let state = OthelloEngine.createInitialState();
   let lastFlipSet = new Set();
@@ -211,12 +213,22 @@ const OthelloApp = (() => {
     return dict[key] || messages.en[key] || key;
   }
 
+  function clearNewGameConfirm() {
+    if (newGameConfirmTimer) { clearTimeout(newGameConfirmTimer); newGameConfirmTimer = null; }
+    newGameConfirmPending = false;
+    const btn = el('newGameBtn');
+    if (btn) {
+      btn.classList.remove('is-confirm');
+      const lbl = btn.querySelector('.btn-label');
+      if (lbl) lbl.textContent = t('newGameShort');
+    }
+  }
+
   function applyTheme(themeKey) {
     boardTheme = BOARD_THEMES[themeKey] ? themeKey : 'classic';
     savePrefs();
     el('boardWrap').dataset.theme = boardTheme;
     el('helpThemeSelect').value = boardTheme;
-    el('modesThemeSelect').value = boardTheme;
     renderBoard();
   }
 
@@ -255,6 +267,10 @@ const OthelloApp = (() => {
     for (const node of document.querySelectorAll('[data-text]')) {
       const k = node.dataset.text;
       if (dict[k]) node.textContent = dict[k];
+    }
+    if (newGameConfirmPending) {
+      const lbl = el('newGameBtn') && el('newGameBtn').querySelector('.btn-label');
+      if (lbl) lbl.textContent = t('confirmNewGame');
     }
     updateModeUI();
     updateStatusUI();
@@ -410,6 +426,9 @@ const OthelloApp = (() => {
         const g = svgEl('g', {
           class: clickable ? 'cell-hit' : '',
           role: 'gridcell',
+          'data-r': r,
+          'data-c': c,
+          tabindex: clickable ? '0' : '-1',
           'aria-label': OthelloEngine.coordToAlg(r, c)
         });
 
@@ -485,6 +504,24 @@ const OthelloApp = (() => {
         if (clickable) {
           g.addEventListener('click', () => onCellClick(r, c));
         }
+        g.addEventListener('keydown', ev => {
+          let nr = r;
+          let nc = c;
+          if (ev.key === 'ArrowUp') nr = Math.max(0, r - 1);
+          else if (ev.key === 'ArrowDown') nr = Math.min(7, r + 1);
+          else if (ev.key === 'ArrowLeft') nc = Math.max(0, c - 1);
+          else if (ev.key === 'ArrowRight') nc = Math.min(7, c + 1);
+          else if ((ev.key === 'Enter' || ev.key === ' ') && clickable) {
+            ev.preventDefault();
+            onCellClick(r, c);
+            return;
+          } else {
+            return;
+          }
+          ev.preventDefault();
+          const target = boardSvg.querySelector(`g[data-r="${nr}"][data-c="${nc}"]`);
+          if (target) target.focus();
+        });
         boardSvg.appendChild(g);
       }
     }
@@ -520,7 +557,7 @@ const OthelloApp = (() => {
     el('playBar').hidden = mode === 'study' || mode === 'setup';
     el('setupBar').hidden = mode !== 'setup';
     el('studyBar').hidden = mode !== 'study';
-    el('moveLog').hidden = mode === 'study' || mode === 'setup';
+    if (mode === 'study' || mode === 'setup') el('moveLog').hidden = true;
   }
 
   function updateStatusUI() {
@@ -548,17 +585,20 @@ const OthelloApp = (() => {
     el('statusText').textContent = text;
 
     const showResume = mode === 'ai' && !state.over && !aiThinking && reviewPaused && state.turn !== humanSide;
+    el('shareResultBtn').hidden = !(cur.over && mode !== 'setup');
     el('resumeAiBtn').hidden = !showResume;
     el('backToStudyBtn').hidden = !(mode === 'ai' && studyReturnBackup);
 
     const allowUndo = (mode === 'ai' || mode === 'local') && !aiThinking && state.history.length > 0;
     const allowRedo = (mode === 'ai' || mode === 'local') && !aiThinking && state.redoStack.length > 0;
     const allowEval = canUseEval();
+    const evalActive = showEval && allowEval;
     el('undoBtn').disabled = !allowUndo;
     el('redoBtn').disabled = !allowRedo;
     el('swapBtn').disabled = mode !== 'ai' || aiThinking;
     el('evalBtn').disabled = !allowEval;
-    el('evalBtn').setAttribute('aria-pressed', String(showEval && allowEval));
+    el('evalBtn').setAttribute('aria-pressed', String(evalActive));
+    el('evalSlot').hidden = !evalActive;
     el('evalSpeedSelect').disabled = !allowEval;
     el('soundToggle').checked = soundEnabled;
 
@@ -575,7 +615,10 @@ const OthelloApp = (() => {
   // Interactive scrollable move log
   function renderMoveLog() {
     const box = el('moveLog');
-    if (mode === 'study' || mode === 'setup') return;
+    if (mode === 'study' || mode === 'setup') {
+      box.hidden = true;
+      return;
+    }
     while (box.firstChild) box.removeChild(box.firstChild);
 
     // Build timeline of snapshots: history[0..h-1], current state, redoStack[r-1..0]
@@ -586,12 +629,10 @@ const OthelloApp = (() => {
     for (let i = state.redoStack.length - 1; i >= 0; i--) timeline.push(state.redoStack[i]);
 
     if (timeline.length <= 1) {
-      const span = document.createElement('span');
-      span.className = 'move-log-empty';
-      span.textContent = t('moveLogEmpty');
-      box.appendChild(span);
+      box.hidden = true;
       return;
     }
+    box.hidden = false;
 
     const startChip = document.createElement('button');
     startChip.type = 'button';
@@ -624,6 +665,7 @@ const OthelloApp = (() => {
 
   function jumpToPly(targetIdx) {
     if (mode === 'online' || aiThinking) return;
+    clearNewGameConfirm();
     clearAiTimer();
     let curIdx = state.history.length;
     while (curIdx > targetIdx) {
@@ -739,6 +781,7 @@ const OthelloApp = (() => {
     // Playing a move from a reviewed past ply branches cleanly & resumes normal play
     const res = OthelloEngine.applyMove(state, r, c);
     if (!res.ok) return;
+    clearNewGameConfirm();
     reviewPaused = false;
     state = res.state;
     lastFlipSet = new Set(res.move.flips);
@@ -748,6 +791,7 @@ const OthelloApp = (() => {
   }
 
   function startNewGame() {
+    clearNewGameConfirm();
     clearAiTimer();
     stopStudyAuto();
     reviewPaused = false;
@@ -775,6 +819,7 @@ const OthelloApp = (() => {
   }
 
   function switchMode(nextMode) {
+    clearNewGameConfirm();
     clearAiTimer();
     stopStudyAuto();
     reviewPaused = false;
@@ -984,13 +1029,13 @@ const OthelloApp = (() => {
       history: [],
       redoStack: []
     };
-    mode = 'ai';
-    humanSide = turn;
+    mode = setupPrevMode === 'local' ? 'local' : 'ai';
+    if (mode === 'ai') humanSide = turn;
     reviewPaused = false;
     studyReturnBackup = null;
     lastFlipSet = new Set();
     renderAll();
-    maybeScheduleAI();
+    if (mode === 'ai') maybeScheduleAI();
   }
 
   // =========================================================================
@@ -1149,7 +1194,7 @@ const OthelloApp = (() => {
       try {
         const canvas = document.createElement('canvas');
         canvas.width = 640;
-        canvas.height = 700;
+        canvas.height = 732;
         const ctx = canvas.getContext('2d');
         ctx.fillStyle = '#f4f1e8';
         ctx.fillRect(0, 0, canvas.width, canvas.height);
@@ -1157,7 +1202,26 @@ const OthelloApp = (() => {
         ctx.fillStyle = '#2c2a26';
         ctx.font = 'bold 24px system-ui, sans-serif';
         ctx.textAlign = 'center';
-        ctx.fillText(`${t('title')}  ● ${cur.counts.black} : ○ ${cur.counts.white}`, 320, 668);
+        ctx.fillText(`${t('title')}  ● ${cur.counts.black} : ○ ${cur.counts.white}`, 320, 662);
+
+        let sub = '';
+        if (mode === 'ai') {
+          const lvlText = t('lv' + aiLevel);
+          if (cur.over) {
+            const diff = Math.abs(cur.counts.black - cur.counts.white);
+            const resTag = cur.winner === 0 ? t('draw') : `${cur.counts.black > cur.counts.white ? '●' : '○'} +${diff}`;
+            sub = `${lvlText} · ${resTag}`;
+          } else {
+            sub = lvlText;
+          }
+        } else if (mode === 'study' && studyGame) {
+          sub = OthelloClassics.getTitle(studyGame, currentLang());
+        } else {
+          sub = el('modeBadge').textContent || '';
+        }
+        ctx.fillStyle = '#5f584e';
+        ctx.font = '600 16px system-ui, sans-serif';
+        ctx.fillText(`${sub ? sub + ' · ' : ''}peterkuo.github.io/othello`, 320, 698);
 
         canvas.toBlob(async pngBlob => {
           URL.revokeObjectURL(blobUrl);
@@ -1402,7 +1466,6 @@ const OthelloApp = (() => {
     };
 
     el('helpThemeSelect').onchange = e => applyTheme(e.target.value);
-    el('modesThemeSelect').onchange = e => applyTheme(e.target.value);
 
     el('levelSelect').onchange = e => {
       aiLevel = Number(e.target.value) || 4;
@@ -1415,6 +1478,10 @@ const OthelloApp = (() => {
     };
 
     el('quickShareBtn').onclick = () => {
+      el('shareOnlineSection').hidden = !(mode === 'online' && pvpSession);
+      shareDialog.showModal();
+    };
+    el('shareResultBtn').onclick = () => {
       el('shareOnlineSection').hidden = !(mode === 'online' && pvpSession);
       shareDialog.showModal();
     };
@@ -1483,26 +1550,42 @@ const OthelloApp = (() => {
     // Joined Action Bar
     el('undoBtn').onclick = () => {
       if ((mode !== 'ai' && mode !== 'local') || aiThinking) return;
-      const res = OthelloEngine.undo(state);
-      if (!res.ok) return;
-      state = res.state;
-      reviewPaused = true;
+      clearNewGameConfirm();
+      clearAiTimer();
+      if (mode === 'ai' && !reviewPaused) {
+        const first = OthelloEngine.undo(state);
+        if (!first.ok) return;
+        state = first.state;
+        while (state.turn !== humanSide && state.history.length > 0) {
+          const prev = OthelloEngine.undo(state);
+          if (!prev.ok) break;
+          state = prev.state;
+        }
+        reviewPaused = state.turn !== humanSide;
+      } else {
+        const res = OthelloEngine.undo(state);
+        if (!res.ok) return;
+        state = res.state;
+        reviewPaused = mode === 'ai';
+      }
       lastFlipSet = new Set();
       renderAll();
     };
 
     el('redoBtn').onclick = () => {
       if ((mode !== 'ai' && mode !== 'local') || aiThinking) return;
+      clearNewGameConfirm();
       const res = OthelloEngine.redo(state);
       if (!res.ok) return;
       state = res.state;
-      reviewPaused = true;
+      reviewPaused = mode === 'ai';
       lastFlipSet = new Set(state.lastMove ? state.lastMove.flips : []);
       renderAll();
     };
 
     el('swapBtn').onclick = () => {
       if (mode !== 'ai' || aiThinking) return;
+      clearNewGameConfirm();
       humanSide = OthelloEngine.opponent(humanSide);
       reviewPaused = false;
       renderAll();
@@ -1515,7 +1598,22 @@ const OthelloApp = (() => {
       renderAll();
     };
 
-    el('newGameBtn').onclick = () => startNewGame();
+    el('newGameBtn').onclick = () => {
+      const needsConfirm = (mode === 'ai' || mode === 'local' || (mode === 'online' && pvpSession && pvpSession.isOpen()))
+        && state.moveNumber >= 2 && !state.over;
+      if (needsConfirm && !newGameConfirmPending) {
+        newGameConfirmPending = true;
+        const btn = el('newGameBtn');
+        btn.classList.add('is-confirm');
+        const lbl = btn.querySelector('.btn-label');
+        if (lbl) lbl.textContent = t('confirmNewGame');
+        showToast(t('confirmNewGameHint'), btn);
+        newGameConfirmTimer = setTimeout(() => clearNewGameConfirm(), 2800);
+        return;
+      }
+      clearNewGameConfirm();
+      startNewGame();
+    };
 
     el('resumeAiBtn').onclick = () => {
       reviewPaused = false;
@@ -1589,8 +1687,7 @@ const OthelloApp = (() => {
       state = OthelloEngine.cloneState(cur);
       state.history = [];
       state.redoStack = [];
-      aiLevel = 6;
-      el('levelSelect').value = '6';
+      el('levelSelect').value = String(aiLevel);
       humanSide = state.turn;
       reviewPaused = false;
       mode = 'ai';
@@ -1637,6 +1734,12 @@ const OthelloApp = (() => {
       const code = OthelloP2P.sanitizeRoomCode(el('roomInput').value);
       if (code.length >= 4) startOnlineSession('guest', code);
     };
+    el('roomInput').addEventListener('keydown', e => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        el('joinRoomBtn').click();
+      }
+    });
     el('leaveRoomBtn').onclick = () => {
       leaveOnlineRoom();
       if (pvpDialog.open) pvpDialog.close();

@@ -64,6 +64,7 @@
           <span id="statusText">Black's turn</span>
         </div>
         <div class="status-right">
+          <button id="shareResultBtn" type="button" class="mini-pill" hidden data-text="shareResult">Share result</button>
           <button id="resumeAiBtn" type="button" class="mini-pill" hidden data-text="resumeAiFromHere">▶ Let AI move</button>
           <button id="backToStudyBtn" type="button" class="mini-pill" hidden data-text="backToStudy">↩ Back to study</button>
           <span id="assistBadge" class="pvp-badge" hidden></span>
@@ -101,12 +102,13 @@
           <span class="btn-icon" aria-hidden="true">⇅</span>
           <span class="btn-label" data-text="swapSide">Swap</span>
         </button>
-      </div>
-      <div id="evalSlot" class="eval-slot">
         <button id="evalBtn" type="button" aria-pressed="false">
           <span class="btn-icon" aria-hidden="true">◎</span>
           <span class="btn-label" data-text="evaluate">Evaluate</span>
         </button>
+      </div>
+      <div id="evalSlot" class="eval-slot" hidden>
+        <span class="eval-speed-label" data-text="evaluate">Evaluate</span>
         <select id="evalSpeedSelect" class="eval-mini-sel" aria-label="Evaluation strength">
           <option value="fast" data-text="evalFast">Fast</option>
           <option value="deep" data-text="evalDeep" selected>Deep</option>
@@ -194,7 +196,7 @@
     <div class="menu-stack">
       <button id="soloAiBtn" type="button" class="menu-item">
         <strong data-text="soloAiMode">Single-player vs AI</strong>
-        <span data-text="soloAiDesc">Play against the 6-level Bitboard AI with exact endgame solver</span>
+        <span data-text="soloAiDesc">6 AI levels with exact 14-empty endgame solver</span>
       </button>
       <button id="local2pBtn" type="button" class="menu-item">
         <strong data-text="local2pMode">Local two-player</strong>
@@ -224,15 +226,6 @@
             <option value="both" data-text="assistBoth">Both sides</option>
             <option value="black" data-text="assistBlack">Black only</option>
             <option value="white" data-text="assistWhite">White only</option>
-          </select>
-        </div>
-        <div class="pref-row">
-          <span data-text="boardThemeLabel">Board theme</span>
-          <select id="modesThemeSelect" aria-label="Board theme">
-            <option value="classic" data-text="themeClassic">Classic Green</option>
-            <option value="wood" data-text="themeWood">Warm Wood</option>
-            <option value="slate" data-text="themeSlate">Soft Warm Gray</option>
-            <option value="dark" data-text="themeDark">Night Dark</option>
           </select>
         </div>
       </div>

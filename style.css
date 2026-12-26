@@ -48,11 +48,9 @@ main {
   min-height: 0;
   max-width: min(100%, 34rem);
   min-width: 0;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  grid-template-rows: auto auto auto minmax(0, 1fr) auto;
+  display: flex;
+  flex-direction: column;
   gap: 5px;
-  align-content: stretch;
 }
 
 .topbar {
@@ -235,9 +233,9 @@ button:disabled { opacity: 0.42; cursor: default; }
 
 .mini-pill {
   min-width: 0;
-  min-height: 26px;
-  padding: 2px 9px;
-  font-size: 0.76rem;
+  min-height: var(--tap-min);
+  padding: 4px 12px;
+  font-size: 0.8rem;
   font-weight: 600;
   border-radius: 999px;
   background: var(--accent);
@@ -278,9 +276,9 @@ button:disabled { opacity: 0.42; cursor: default; }
 }
 .pvp-banner-actions .small-btn {
   flex: 0 0 auto;
-  min-height: 30px;
-  padding: 3px 10px;
-  font-size: 0.8rem;
+  min-height: var(--tap-min);
+  padding: 4px 12px;
+  font-size: 0.82rem;
 }
 
 .io-export-row {
@@ -333,10 +331,10 @@ button:disabled { opacity: 0.42; cursor: default; }
 .move-chip {
   flex: 0 0 auto;
   min-width: 0;
-  min-height: 26px;
-  padding: 2px 7px;
+  min-height: 34px;
+  padding: 4px 9px;
   border-radius: 7px;
-  font-size: 0.76rem;
+  font-size: 0.78rem;
   background: var(--bg);
   border: 1px solid var(--line);
   color: var(--ink);
@@ -358,6 +356,7 @@ button:disabled { opacity: 0.42; cursor: default; }
 /* Board stage & 4 Board Color Themes */
 .board-stage {
   display: flex;
+  flex: 1 1 0;
   align-items: center;
   justify-content: center;
   min-height: 0;
@@ -392,6 +391,8 @@ button:disabled { opacity: 0.42; cursor: default; }
 
 .cell-hit { cursor: pointer; }
 .cell-hit:hover .cell-bg { filter: brightness(1.1); }
+.cell-hit:focus-visible { outline: none; }
+.cell-hit:focus-visible .cell-bg { stroke: #e5b94c; stroke-width: 2.5; }
 
 .disc-group {
   transform-box: fill-box;
@@ -415,7 +416,7 @@ button:disabled { opacity: 0.42; cursor: default; }
 
 .move-slot {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   border-radius: var(--radius);
   border: 1px solid var(--line);
   background: var(--surface);
@@ -432,26 +433,27 @@ button:disabled { opacity: 0.42; cursor: default; }
 .move-slot button + button {
   border-inline-start: 1px solid var(--line);
 }
+.move-slot button[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
 
 .eval-slot {
   display: grid;
-  grid-template-columns: 1.25fr 1fr;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
   border-radius: var(--radius);
   border: 1px solid var(--line);
   background: var(--surface);
   overflow: hidden;
 }
 
-.eval-slot button {
-  border-radius: 0;
-  background: transparent;
-  min-height: var(--tap-min);
-  padding: 5px 8px;
-  min-width: 0;
-}
-.eval-slot button[aria-pressed="true"] {
-  background: var(--accent);
-  color: var(--accent-ink);
+.eval-speed-label {
+  padding: 0 12px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--muted);
+  white-space: nowrap;
 }
 
 .eval-mini-sel {
@@ -477,6 +479,11 @@ button:disabled { opacity: 0.42; cursor: default; }
   background: var(--surface);
   border: 1px solid var(--line);
   min-width: 0;
+}
+.end-slot button.is-confirm {
+  background: var(--danger);
+  color: #ffffff;
+  border-color: var(--danger);
 }
 
 .btn-icon { font-size: 1rem; line-height: 1; }
@@ -563,7 +570,7 @@ button:disabled { opacity: 0.42; cursor: default; }
   border-color: var(--accent);
 }
 .study-pills { display: flex; flex-wrap: wrap; gap: 5px; }
-.study-pills .pill-btn { flex: 0 1 auto; min-height: 30px; font-size: 0.76rem; }
+.study-pills .pill-btn { flex: 0 1 auto; min-height: 38px; padding: 4px 10px; font-size: 0.78rem; }
 .inline-status { margin: 0; font-size: 0.8rem; color: var(--accent); min-height: 1em; }
 .inline-status:empty { display: none; }
 
@@ -788,6 +795,7 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere; }
     align-items: center;
   }
   main {
+    display: grid;
     width: 100%;
     height: 100%;
     max-width: min(100%, calc((100dvh - env(safe-area-inset-top, 0px) - var(--top-gap) - 16px) + 21rem));

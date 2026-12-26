@@ -92,7 +92,7 @@ const messages = {
     "evalDeep": "Deep",
     "evalUltra": "Max",
     "soloAiMode": "Single-player vs AI",
-    "soloAiDesc": "Play against the 6-level Bitboard AI with exact endgame solver",
+    "soloAiDesc": "6 AI levels with exact 14-empty endgame solver",
     "local2pMode": "Local two-player",
     "local2pDesc": "Pass-and-play on the same device",
     "onlineP2pMode": "Online P2P match",
@@ -188,7 +188,10 @@ const messages = {
     "shareNativeDesc": "Open system share sheet or copy a clean link",
     "errorRecoveryMsg": "Something went wrong. You can reset settings or reload.",
     "errorResetPrefs": "Reset settings",
-    "errorReload": "Reload"
+    "errorReload": "Reload",
+    "confirmNewGame": "Confirm?",
+    "confirmNewGameHint": "Tap again to start a new game",
+    "shareResult": "Share result"
   },
   "zh-TW": {
     "name": "繁體中文",
@@ -281,7 +284,7 @@ const messages = {
     "evalDeep": "深度",
     "evalUltra": "極限",
     "soloAiMode": "單人對電腦",
-    "soloAiDesc": "對戰 6 級位元棋盤 AI，內建殘局 14 空位精確算透",
+    "soloAiDesc": "6 段棋力挑戰，終局 14 空內精確算勝敗",
     "local2pMode": "同機雙人",
     "local2pDesc": "在同一台裝置上輪流對弈",
     "onlineP2pMode": "連線雙人 P2P",
@@ -377,7 +380,10 @@ const messages = {
     "shareNativeDesc": "開啟系統分享或複製乾淨網址",
     "errorRecoveryMsg": "發生未預期的錯誤，可重設設定或重新載入。",
     "errorResetPrefs": "重設設定",
-    "errorReload": "重新載入"
+    "errorReload": "重新載入",
+    "confirmNewGame": "確定重開？",
+    "confirmNewGameHint": "再點一次開始新局",
+    "shareResult": "分享戰績"
   },
   "zh-CN": {
     "name": "简体中文",
@@ -470,7 +476,7 @@ const messages = {
     "evalDeep": "深度",
     "evalUltra": "极限",
     "soloAiMode": "单人对电脑",
-    "soloAiDesc": "对战 6 级位棋盘 AI，内置残局 14 空位精确算透",
+    "soloAiDesc": "6 段棋力挑战，终局 14 空内精确算胜负",
     "local2pMode": "同机双人",
     "local2pDesc": "在同一台设备上轮流对弈",
     "onlineP2pMode": "连线双人 P2P",
@@ -566,7 +572,10 @@ const messages = {
     "shareNativeDesc": "打开系统分享或复制干净网址",
     "errorRecoveryMsg": "发生未预期的错误，可重置设置或重新加载。",
     "errorResetPrefs": "重置设置",
-    "errorReload": "重新加载"
+    "errorReload": "重新加载",
+    "confirmNewGame": "确定重开？",
+    "confirmNewGameHint": "再点一次开始新局",
+    "shareResult": "分享战绩"
   },
   "ja": {
     "name": "日本語",
@@ -659,7 +668,7 @@ const messages = {
     "evalDeep": "深読み",
     "evalUltra": "最大",
     "soloAiMode": "Single-player vs AI",
-    "soloAiDesc": "Play against the 6-level Bitboard AI with exact endgame solver",
+    "soloAiDesc": "6段階のAIと終盤14マス完全読み切り",
     "local2pMode": "Local two-player",
     "local2pDesc": "Pass-and-play on the same device",
     "onlineP2pMode": "Online P2P match",
@@ -755,7 +764,10 @@ const messages = {
     "shareNativeDesc": "共有メニューを開くか、URLをコピー",
     "errorRecoveryMsg": "問題が発生しました。設定を初期化するか再読み込みできます。",
     "errorResetPrefs": "設定をリセット",
-    "errorReload": "再読み込み"
+    "errorReload": "再読み込み",
+    "confirmNewGame": "やり直す？",
+    "confirmNewGameHint": "もう一度タップして新規対局",
+    "shareResult": "結果を共有"
   },
   "ko": {
     "name": "한국어",
@@ -848,7 +860,7 @@ const messages = {
     "evalDeep": "깊음",
     "evalUltra": "최대",
     "soloAiMode": "Single-player vs AI",
-    "soloAiDesc": "Play against the 6-level Bitboard AI with exact endgame solver",
+    "soloAiDesc": "6단계 AI와 종반 14수 완전 탐색",
     "local2pMode": "Local two-player",
     "local2pDesc": "Pass-and-play on the same device",
     "onlineP2pMode": "Online P2P match",
@@ -944,7 +956,10 @@ const messages = {
     "shareNativeDesc": "시스템 공유를 열거나 깔끔한 링크를 복사",
     "errorRecoveryMsg": "문제가 발생했습니다. 설정을 초기화하거나 새로고침하세요.",
     "errorResetPrefs": "설정 초기화",
-    "errorReload": "새로고침"
+    "errorReload": "새로고침",
+    "confirmNewGame": "다시 시작?",
+    "confirmNewGameHint": "한 번 더 눌러 새 게임 시작",
+    "shareResult": "결과 공유"
   },
   "es": {
     "name": "Español",
@@ -1037,7 +1052,7 @@ const messages = {
     "evalDeep": "Deep",
     "evalUltra": "Max",
     "soloAiMode": "Single-player vs AI",
-    "soloAiDesc": "Play against the 6-level Bitboard AI with exact endgame solver",
+    "soloAiDesc": "6 niveles de IA con resolución exacta en los últimos 14 huecos",
     "local2pMode": "Local two-player",
     "local2pDesc": "Pass-and-play on the same device",
     "onlineP2pMode": "Online P2P match",
@@ -1133,7 +1148,10 @@ const messages = {
     "shareNativeDesc": "Abre el menú compartir o copia un enlace limpio",
     "errorRecoveryMsg": "Algo salió mal. Puedes restablecer ajustes o recargar.",
     "errorResetPrefs": "Restablecer",
-    "errorReload": "Recargar"
+    "errorReload": "Recargar",
+    "confirmNewGame": "¿Confirmar?",
+    "confirmNewGameHint": "Toca de nuevo para empezar otra partida",
+    "shareResult": "Compartir resultado"
   },
   "pt": {
     "name": "Português",
@@ -1226,7 +1244,7 @@ const messages = {
     "evalDeep": "Deep",
     "evalUltra": "Max",
     "soloAiMode": "Single-player vs AI",
-    "soloAiDesc": "Play against the 6-level Bitboard AI with exact endgame solver",
+    "soloAiDesc": "6 níveis de IA com cálculo exato nas últimas 14 casas",
     "local2pMode": "Local two-player",
     "local2pDesc": "Pass-and-play on the same device",
     "onlineP2pMode": "Online P2P match",
@@ -1322,7 +1340,10 @@ const messages = {
     "shareNativeDesc": "Abrir compartilhamento ou copiar um link limpo",
     "errorRecoveryMsg": "Algo deu errado. Você pode redefinir ajustes ou recarregar.",
     "errorResetPrefs": "Redefinir",
-    "errorReload": "Recarregar"
+    "errorReload": "Recarregar",
+    "confirmNewGame": "Confirmar?",
+    "confirmNewGameHint": "Toque novamente para novo jogo",
+    "shareResult": "Compartilhar resultado"
   },
   "fr": {
     "name": "Français",
@@ -1415,7 +1436,7 @@ const messages = {
     "evalDeep": "Deep",
     "evalUltra": "Max",
     "soloAiMode": "Single-player vs AI",
-    "soloAiDesc": "Play against the 6-level Bitboard AI with exact endgame solver",
+    "soloAiDesc": "6 niveaux d’IA avec résolution exacte sur les 14 dernières cases",
     "local2pMode": "Local two-player",
     "local2pDesc": "Pass-and-play on the same device",
     "onlineP2pMode": "Online P2P match",
@@ -1511,7 +1532,10 @@ const messages = {
     "shareNativeDesc": "Ouvrir le partage système ou copier un lien propre",
     "errorRecoveryMsg": "Une erreur est survenue. Réinitialisez les réglages ou rechargez.",
     "errorResetPrefs": "Réinitialiser",
-    "errorReload": "Recharger"
+    "errorReload": "Recharger",
+    "confirmNewGame": "Confirmer ?",
+    "confirmNewGameHint": "Appuyez encore pour recommencer",
+    "shareResult": "Partager le résultat"
   },
   "de": {
     "name": "Deutsch",
@@ -1604,7 +1628,7 @@ const messages = {
     "evalDeep": "Deep",
     "evalUltra": "Max",
     "soloAiMode": "Single-player vs AI",
-    "soloAiDesc": "Play against the 6-level Bitboard AI with exact endgame solver",
+    "soloAiDesc": "6 KI-Stufen mit exakter Endspiel-Lösung ab 14 freien Feldern",
     "local2pMode": "Local two-player",
     "local2pDesc": "Pass-and-play on the same device",
     "onlineP2pMode": "Online P2P match",
@@ -1700,7 +1724,10 @@ const messages = {
     "shareNativeDesc": "Systemteilen öffnen oder sauberen Link kopieren",
     "errorRecoveryMsg": "Etwas ist schiefgelaufen. Einstellungen zurücksetzen oder neu laden.",
     "errorResetPrefs": "Zurücksetzen",
-    "errorReload": "Neu laden"
+    "errorReload": "Neu laden",
+    "confirmNewGame": "Bestätigen?",
+    "confirmNewGameHint": "Erneut tippen für neues Spiel",
+    "shareResult": "Ergebnis teilen"
   },
   "it": {
     "name": "Italiano",
@@ -1793,7 +1820,7 @@ const messages = {
     "evalDeep": "Deep",
     "evalUltra": "Max",
     "soloAiMode": "Single-player vs AI",
-    "soloAiDesc": "Play against the 6-level Bitboard AI with exact endgame solver",
+    "soloAiDesc": "6 livelli IA con risoluzione esatta sulle ultime 14 caselle",
     "local2pMode": "Local two-player",
     "local2pDesc": "Pass-and-play on the same device",
     "onlineP2pMode": "Online P2P match",
@@ -1889,7 +1916,10 @@ const messages = {
     "shareNativeDesc": "Apri la condivisione o copia un link pulito",
     "errorRecoveryMsg": "Qualcosa è andato storto. Reimposta o ricarica la pagina.",
     "errorResetPrefs": "Reimposta",
-    "errorReload": "Ricarica"
+    "errorReload": "Ricarica",
+    "confirmNewGame": "Conferma?",
+    "confirmNewGameHint": "Tocca di nuovo per nuova partita",
+    "shareResult": "Condividi risultato"
   },
   "ru": {
     "name": "Русский",
@@ -1982,7 +2012,7 @@ const messages = {
     "evalDeep": "Deep",
     "evalUltra": "Max",
     "soloAiMode": "Single-player vs AI",
-    "soloAiDesc": "Play against the 6-level Bitboard AI with exact endgame solver",
+    "soloAiDesc": "6 уровней ИИ с точным расчётом эндшпиля до 14 пустых клеток",
     "local2pMode": "Local two-player",
     "local2pDesc": "Pass-and-play on the same device",
     "onlineP2pMode": "Online P2P match",
@@ -2078,7 +2108,10 @@ const messages = {
     "shareNativeDesc": "Открыть меню обмена или скопировать чистую ссылку",
     "errorRecoveryMsg": "Произошла ошибка. Сбросьте настройки или перезагрузите страницу.",
     "errorResetPrefs": "Сбросить",
-    "errorReload": "Перезагрузить"
+    "errorReload": "Перезагрузить",
+    "confirmNewGame": "Точно?",
+    "confirmNewGameHint": "Нажмите ещё раз для новой партии",
+    "shareResult": "Поделиться итогом"
   },
   "tr": {
     "name": "Türkçe",
@@ -2171,7 +2204,7 @@ const messages = {
     "evalDeep": "Deep",
     "evalUltra": "Max",
     "soloAiMode": "Single-player vs AI",
-    "soloAiDesc": "Play against the 6-level Bitboard AI with exact endgame solver",
+    "soloAiDesc": "Son 14 karede kesin hesap yapan 6 seviyeli yapay zeka",
     "local2pMode": "Local two-player",
     "local2pDesc": "Pass-and-play on the same device",
     "onlineP2pMode": "Online P2P match",
@@ -2267,7 +2300,10 @@ const messages = {
     "shareNativeDesc": "Sistem paylaşımını aç veya temiz bağlantıyı kopyala",
     "errorRecoveryMsg": "Bir sorun oluştu. Ayarları sıfırlayabilir veya yenileyebilirsiniz.",
     "errorResetPrefs": "Ayarları sıfırla",
-    "errorReload": "Yenile"
+    "errorReload": "Yenile",
+    "confirmNewGame": "Onayla?",
+    "confirmNewGameHint": "Yeni oyun için tekrar dokunun",
+    "shareResult": "Sonucu paylaş"
   },
   "ar": {
     "name": "العربية",
@@ -2360,7 +2396,7 @@ const messages = {
     "evalDeep": "Deep",
     "evalUltra": "Max",
     "soloAiMode": "Single-player vs AI",
-    "soloAiDesc": "Play against the 6-level Bitboard AI with exact endgame solver",
+    "soloAiDesc": "6 مستويات ذكاء اصطناعي مع حل نهائي دقيق لآخر 14 خانة",
     "local2pMode": "Local two-player",
     "local2pDesc": "Pass-and-play on the same device",
     "onlineP2pMode": "Online P2P match",
@@ -2456,7 +2492,10 @@ const messages = {
     "shareNativeDesc": "افتح قائمة المشاركة أو انسخ رابطًا نظيفًا",
     "errorRecoveryMsg": "حدث خطأ غير متوقع. يمكنك إعادة ضبط الإعدادات أو إعادة التحميل.",
     "errorResetPrefs": "إعادة الضبط",
-    "errorReload": "إعادة التحميل"
+    "errorReload": "إعادة التحميل",
+    "confirmNewGame": "تأكيد؟",
+    "confirmNewGameHint": "اضغط مرة أخرى لبدء لعبة جديدة",
+    "shareResult": "مشاركة النتيجة"
   },
   "hi": {
     "name": "हिन्दी",
@@ -2549,7 +2588,7 @@ const messages = {
     "evalDeep": "Deep",
     "evalUltra": "Max",
     "soloAiMode": "Single-player vs AI",
-    "soloAiDesc": "Play against the 6-level Bitboard AI with exact endgame solver",
+    "soloAiDesc": "अंतिम 14 खानों के सटीक हल के साथ 6 AI स्तर",
     "local2pMode": "Local two-player",
     "local2pDesc": "Pass-and-play on the same device",
     "onlineP2pMode": "Online P2P match",
@@ -2645,7 +2684,10 @@ const messages = {
     "shareNativeDesc": "सिस्टम शेयर खोलें या साफ़ लिंक कॉपी करें",
     "errorRecoveryMsg": "कुछ गड़बड़ हो गई। आप सेटिंग रीसेट या रीलोड कर सकते हैं।",
     "errorResetPrefs": "सेटिंग रीसेट करें",
-    "errorReload": "रीलोड करें"
+    "errorReload": "रीलोड करें",
+    "confirmNewGame": "पक्का?",
+    "confirmNewGameHint": "नया खेल शुरू करने के लिए फिर टैप करें",
+    "shareResult": "परिणाम साझा करें"
   },
   "bn": {
     "name": "বাংলা",
@@ -2738,7 +2780,7 @@ const messages = {
     "evalDeep": "Deep",
     "evalUltra": "Max",
     "soloAiMode": "Single-player vs AI",
-    "soloAiDesc": "Play against the 6-level Bitboard AI with exact endgame solver",
+    "soloAiDesc": "শেষ ১৪ ঘরের নিখুঁত সমাধানসহ ৬ স্তরের AI",
     "local2pMode": "Local two-player",
     "local2pDesc": "Pass-and-play on the same device",
     "onlineP2pMode": "Online P2P match",
@@ -2834,7 +2876,10 @@ const messages = {
     "shareNativeDesc": "সিস্টেম শেয়ার খুলুন বা পরিচ্ছন্ন লিঙ্ক কপি করুন",
     "errorRecoveryMsg": "কিছু ভুল হয়েছে। সেটিংস রিসেট বা রিলোড করতে পারেন।",
     "errorResetPrefs": "সেটিংস রিসেট",
-    "errorReload": "রিলোড"
+    "errorReload": "রিলোড",
+    "confirmNewGame": "নিশ্চিত?",
+    "confirmNewGameHint": "নতুন খেলা শুরু করতে আবার ট্যাপ করুন",
+    "shareResult": "ফলাফল শেয়ার করুন"
   },
   "id": {
     "name": "Bahasa Indonesia",
@@ -2927,7 +2972,7 @@ const messages = {
     "evalDeep": "Deep",
     "evalUltra": "Max",
     "soloAiMode": "Single-player vs AI",
-    "soloAiDesc": "Play against the 6-level Bitboard AI with exact endgame solver",
+    "soloAiDesc": "6 level AI dengan penyelesaian akhir tepat hingga 14 kotak kosong",
     "local2pMode": "Local two-player",
     "local2pDesc": "Pass-and-play on the same device",
     "onlineP2pMode": "Online P2P match",
@@ -3023,7 +3068,10 @@ const messages = {
     "shareNativeDesc": "Buka menu berbagi atau salin tautan bersih",
     "errorRecoveryMsg": "Terjadi kesalahan. Anda dapat mereset pengaturan atau memuat ulang.",
     "errorResetPrefs": "Reset pengaturan",
-    "errorReload": "Muat ulang"
+    "errorReload": "Muat ulang",
+    "confirmNewGame": "Yakin?",
+    "confirmNewGameHint": "Ketuk lagi untuk mulai permainan baru",
+    "shareResult": "Bagikan hasil"
   },
   "vi": {
     "name": "Tiếng Việt",
@@ -3116,7 +3164,7 @@ const messages = {
     "evalDeep": "Deep",
     "evalUltra": "Max",
     "soloAiMode": "Single-player vs AI",
-    "soloAiDesc": "Play against the 6-level Bitboard AI with exact endgame solver",
+    "soloAiDesc": "6 cấp độ AI với tính toán tàn cuộc chính xác trong 14 ô trống",
     "local2pMode": "Local two-player",
     "local2pDesc": "Pass-and-play on the same device",
     "onlineP2pMode": "Online P2P match",
@@ -3212,7 +3260,10 @@ const messages = {
     "shareNativeDesc": "Mở chia sẻ hệ thống hoặc sao chép liên kết gọn",
     "errorRecoveryMsg": "Đã xảy ra lỗi. Bạn có thể đặt lại cài đặt hoặc tải lại.",
     "errorResetPrefs": "Đặt lại",
-    "errorReload": "Tải lại"
+    "errorReload": "Tải lại",
+    "confirmNewGame": "Xác nhận?",
+    "confirmNewGameHint": "Chạm lại để bắt đầu ván mới",
+    "shareResult": "Chia sẻ kết quả"
   },
   "th": {
     "name": "ไทย",
@@ -3305,7 +3356,7 @@ const messages = {
     "evalDeep": "Deep",
     "evalUltra": "Max",
     "soloAiMode": "Single-player vs AI",
-    "soloAiDesc": "Play against the 6-level Bitboard AI with exact endgame solver",
+    "soloAiDesc": "AI 6 ระดับ พร้อมคำนวณท้ายเกมแม่นยำใน 14 ช่องสุดท้าย",
     "local2pMode": "Local two-player",
     "local2pDesc": "Pass-and-play on the same device",
     "onlineP2pMode": "Online P2P match",
@@ -3401,7 +3452,10 @@ const messages = {
     "shareNativeDesc": "เปิดเมนูแชร์ของระบบหรือคัดลอกลิงก์สะอาด",
     "errorRecoveryMsg": "เกิดข้อผิดพลาด คุณสามารถรีเซ็ตการตั้งค่าหรือโหลดใหม่ได้",
     "errorResetPrefs": "รีเซ็ตการตั้งค่า",
-    "errorReload": "โหลดใหม่"
+    "errorReload": "โหลดใหม่",
+    "confirmNewGame": "ยืนยัน?",
+    "confirmNewGameHint": "แตะอีกครั้งเพื่อเริ่มเกมใหม่",
+    "shareResult": "แชร์ผลลัพธ์"
   }
 };
 
